@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<title>ห้องเด็กฝึกงาน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="เว็บแอปคู่มือฝึกงานโทนชมพู มีหมวดอาหาร การทำงาน เงิน แฟชั่น และอื่น ๆ มีแถบเลือกหมวดด้านล่าง วางแผนข้าวกล่อง คลังเมนู และงบมื้อเที่ยง (intern hub, meal planner).">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap">
+<style>
+/* layout: one-column dollhouse cards, fixed bottom dock */
+:root{--bg:#fdf0f3;--card:#fffaf7;--ink:#4a2b32;--soft:#8c656e;--rose:#b84466;--blush:#f7cfd9;--mint:#dfeeda;color-scheme:light}
+body{background:var(--bg) radial-gradient(#fff 2px,transparent 2.5px) 0 0/26px 26px;color:var(--ink);font:15px/1.6 "IBM Plex Sans Thai Looped",sans-serif}
+*{box-sizing:border-box}
+main{max-width:600px;margin:auto;padding-block:16px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Mali,sans-serif;line-height:1.35;margin:0}
+h1{font-size:28px;color:var(--rose);text-align:center}h2{font-size:19px}h3{font-size:16px}
+.sub{text-align:center;color:var(--soft);margin:2px 0 14px}
+.card{background:var(--card);border:2px solid var(--blush);border-radius:18px;padding:14px;margin-top:14px;display:grid;gap:10px;min-width:0}
+.note{color:var(--soft);font-size:13px;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-width:0;background:#fff;border:1.5px solid var(--blush);border-radius:10px;padding:8px 10px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--rose);flex:none}
+label.f{display:grid;gap:4px;font-weight:600;font-size:14px}
+.chip{background:#fff;border:1.5px solid var(--blush);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.big{font:700 28px Mali,sans-serif;color:var(--rose);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats>div{background:var(--mint);border-radius:14px;padding:10px}
+details{border-top:1.5px dashed var(--blush);padding-top:8px}summary{cursor:pointer;font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:var(--card);border-top:2px solid var(--blush)}
+nav div{display:grid;grid-template-columns:repeat(6,1fr);max-width:600px;margin:auto}
+nav button{background:none;border:0;border-radius:14px;padding:4px 0;font-size:12px;cursor:pointer;color:var(--soft);white-space:nowrap}
+nav button svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{background:var(--rose);color:#fff}
+.btn{background:var(--rose);color:#fff;border:0;border-radius:12px;padding:10px;font-weight:600;cursor:pointer}
+.item{border:1.5px solid var(--blush);border-radius:12px;padding:10px;display:grid;gap:4px;justify-items:start;overflow-wrap:anywhere;white-space:pre-wrap}.item p{margin:0}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--blush);cursor:pointer}.dot[aria-pressed=true]{border:3px solid var(--ink)}
+.look{display:flex;justify-content:space-around;align-items:center;background:var(--bg);border-radius:14px;padding:8px}
+.tag{background:var(--mint);border-radius:99px;padding:2px 10px;font-size:13px}ul{margin:0;padding-left:18px}
+#wheel{position:relative;width:220px;height:220px;margin:auto;border-radius:50%;touch-action:none;cursor:crosshair;background:radial-gradient(closest-side,#fff,#fff0),conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+#knob{position:absolute;width:24px;height:24px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);translate:-50% -50%;pointer-events:none}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--rose)}progress{width:100%;height:12px;accent-color:var(--rose)}ol{margin:4px 0 8px;padding-left:22px}
+#doll{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--card);border-bottom:2px solid var(--blush)}
+#room{position:relative;height:170px;border-radius:14px;background:linear-gradient(var(--blush) 68%,#e8c5a5 68%);overflow:hidden}#room span{position:absolute;font-size:36px}#room .cat{font-size:58px;cursor:pointer;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -6px}}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px}.locked{filter:grayscale(1);opacity:.6}
+#pop span{position:fixed;top:-30px;z-index:20;font-size:24px;pointer-events:none;animation:fall 1.4s ease-in forwards}@keyframes fall{to{translate:0 100vh;rotate:360deg}}
+@media(prefers-reduced-motion:reduce){#room .cat{animation:none}}
+main{position:relative}.line{display:flex;gap:6px;align-items:center}.line>.chk,.line>input{flex:1;min-width:0}.line>.chip{flex:none}
+.mini{background:#fff;border:1.5px solid var(--blush);border-radius:10px;min-width:36px;height:36px;cursor:pointer;flex:none}
+.tag.p1{background:#fdf0cc}.tag.p2{background:#f9d5d0;color:#a1291c}a.chip{text-decoration:none}
+.stk{position:absolute;translate:-50% -50%;z-index:3;line-height:1;pointer-events:none;user-select:none}.stk.live{pointer-events:auto;touch-action:none;cursor:grab}.stk.sel{outline:2px dashed var(--ink)}
+#deco{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:584px;margin:auto;max-height:46vh;overflow:auto;z-index:6;background:var(--card);border:2px solid var(--blush);border-radius:18px;padding:12px;display:grid;gap:8px}
+#deco:not([hidden])~nav{}
+#dpaste{border:2px dashed var(--blush);border-radius:12px;padding:12px;background:#fff;min-height:48px;overflow:hidden}#dpaste:empty::before{content:attr(data-hint);color:var(--soft)}
+#dcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.day{background:#fff;border:1.5px solid var(--blush);border-radius:10px;padding:6px 0;cursor:pointer}.day.now{border-color:var(--rose);font-weight:600}.day.has{background:var(--blush)}.day.has::after{content:'';display:block;width:6px;height:6px;border-radius:50%;background:#c0271a;margin:auto}
+@media(min-width:760px){body{font-size:16px}main{max-width:1040px}
+#home:not([hidden]),#money:not([hidden]),#more:not([hidden]),[data-s="plan"]:not([hidden]),[data-w="task"]:not([hidden]),[data-w="log"]:not([hidden]),[data-w="cal"]:not([hidden]),#tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+#looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}#menus{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+[data-f="mix"] .card,[data-s="budget"] .card,[data-s="safe"] .card{max-width:640px;margin-inline:auto}}
+@media(min-width:1000px){body{padding-left:120px}nav{right:auto;top:0;width:120px;border-top:0;border-right:2px solid var(--blush);display:grid;align-content:center}nav div{grid-template-columns:1fr;gap:8px}nav button{font-size:14px;padding:10px 0}main{padding-bottom:32px}
+#deco{left:auto;right:16px;bottom:16px;width:380px;max-height:80vh}#looks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:where(.card,label.f,.item,section div[style*="display:grid"],details){grid-template-columns:minmax(0,1fr)}
+.card>*,label.f>*{min-width:0;max-width:100%}textarea{min-height:96px}
+.topic.pinned{background:var(--blush)}.topic>.chip{justify-self:start}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<main>
+<h1>ห้องเด็กฝึกงาน</h1>
+<p class="sub" id="subtitle">ห้องเล็ก ๆ ไว้ดูแลตัวเองช่วงฝึกงาน</p>
+<div style="text-align:center;margin-bottom:12px"><button type="button" class="chip" id="decobtn" aria-pressed="false">🎨 แต่งห้อง</button></div>
+<div id="stickers"></div><p class="note" id="syncmsg" style="text-align:center"></p>
+<div class="card" id="clash" hidden style="margin-bottom:12px"><strong>ข้อมูลเครื่องนี้กับที่ซิงก์ไว้ไม่ตรงกัน</strong><div class="row"><button type="button" class="btn" id="useCloud">ใช้ข้อมูลที่ซิงก์ไว้</button><button type="button" class="chip" id="useLocal">ใช้ของเครื่องนี้</button></div></div>
+
+<section id="home" hidden>
+<div class="card"><h2 id="hello">ข้อมูลฝึกงานของฉัน</h2><progress id="iprog" max="100" value="0"></progress><p class="note" id="iptxt"></p>
+<details><summary>แก้ไขข้อมูลของฉัน</summary><label class="f">ชื่อเล่น<input id="myname" data-k=""></label><label class="f">มหาวิทยาลัย / คณะ<input id="myuni" data-k=""></label><label class="f">ที่ฝึกงาน / แผนก<input id="myco" data-k=""></label><label class="f">พี่เลี้ยง<input id="mymentor" data-k=""></label><label class="f">วันสุดท้ายของการฝึก<input id="myend" type="date" data-k=""></label></details></div>
+<div class="card" id="pincard" hidden><h2>หัวข้อที่ปักหมุด</h2><div class="row" id="pinned"></div></div>
+<div class="card"><h2>เดดไลน์ใกล้ถึง</h2><div id="soon" style="display:grid;gap:8px"></div></div>
+<div class="card" style="text-align:center"><p class="note" id="hdatetxt"></p><p class="big" id="count"></p><label class="f">วันเริ่มฝึกงาน<input id="start" type="date" data-k=""></label></div>
+<div class="card"><h2>แผนของวันนี้</h2><div id="plan"></div></div>
+<div class="card"><h2>ห้องน้องโมจิ</h2><div id="room"></div><p id="lvl" style="margin:0"></p><progress id="xp" max="50"></progress><p class="note">ได้แต้มจากงานที่เสร็จ (10) Logbook (20) และบันทึกชั่วโมง (10) เลเวลขึ้นแล้วได้ของแต่งห้อง</p></div>
+<div class="card" style="text-align:center"><h2>กาชาประจำวัน</h2><p id="gacha" class="big" style="font-size:20px">วันนี้กินอะไร ใส่สีอะไรดี</p><button type="button" class="btn" id="spin">หมุนกาชา</button></div>
+<div class="card"><h2>สติกเกอร์สะสม</h2><div id="badges" class="stats" style="grid-template-columns:repeat(3,1fr);text-align:center;font-size:13px"></div></div>
+<div class="card"><h2>ปฏิทินพลังใจ</h2><div id="cal"></div><p class="note">🩷 สดใส · 💛 โอเค · 💙 เหนื่อย · 💜 หนักมาก (มาจาก Logbook)</p></div>
+<div class="card" id="aicard"><h2>ผู้ช่วย AI</h2><label class="f">อยากให้ช่วยอะไร<select id="aimode"><option value="เปลี่ยนบันทึกฝึกงานเป็นข้อความประสบการณ์สำหรับเรซูเม่ 3-5 ข้อ">เขียนเรซูเม่จาก Logbook</option><option value="เรียบเรียงข้อความให้สุภาพและกระชับ สำหรับส่งพี่เลี้ยง">ปรับข้อความให้สุภาพ</option><option value="แนะนำคำถามที่ควรถามพี่เลี้ยง 5 ข้อ">คิดคำถามถามพี่เลี้ยง</option></select></label>
+<label class="f">ข้อความหรือรายละเอียดเพิ่ม<textarea id="aiin" rows="3"></textarea></label><p class="note">ข้อความที่กรอก (และ Logbook ถ้าเลือกเรซูเม่) จะถูกส่งให้ Claude อย่าใส่ข้อมูลลับของบริษัท และนับรวมในโควตาการใช้งานของคุณ</p>
+<button type="button" class="btn" id="aigo">ให้ช่วยเลย</button><textarea id="aiout" rows="8" aria-label="คำตอบจาก AI"></textarea><button type="button" class="chip" id="aicopy">คัดลอกคำตอบ</button></div>
+<div class="card"><h2>สำรองข้อมูล</h2><p class="note">ข้อมูลอยู่ในเครื่องนี้ คัดลอกรหัสสำรองเก็บไว้เผื่อเปลี่ยนเครื่อง</p><button type="button" class="chip" id="bk">คัดลอกรหัสสำรอง</button><textarea id="bkbox" rows="3" aria-label="รหัสสำรอง" placeholder="วางรหัสสำรองที่นี่เพื่อกู้คืน"></textarea><button type="button" class="chip" id="restore">กู้คืนจากรหัส</button></div>
+</section>
+<div id="pop" aria-hidden="true"></div>
+<section id="food" hidden>
+ <div class="row" id="subtabs"></div>
+ <div data-s="plan">
+  <div class="card"><h2>ตู้เย็นมีอะไร</h2><p class="note">แตะวัตถุดิบที่มี แล้วดูว่าทำอะไรได้</p><div class="row" id="fridge"></div><div id="can" style="display:grid;gap:6px"></div></div>
+  <div class="card"><h2>ตารางข้าว 5 วัน</h2><div id="week" class="row" style="display:grid"></div>
+   <button class="chip" id="auto">สุ่มเมนูให้ทั้งสัปดาห์</button></div>
+  <div class="card"><h2>ของที่ต้องซื้อ</h2><div id="shop" style="display:grid;gap:6px"></div><strong id="wtotal"></strong><h3>ของที่เพิ่มเอง</h3><div id="extra" style="display:grid;gap:6px"></div></div>
+ </div>
+ <div data-s="menu" hidden>
+  <div class="card"><h2>คลังเมนูข้าวกล่อง</h2>
+   <input id="q" type="search" placeholder="ค้นหาเมนูหรือวัตถุดิบ" aria-label="ค้นหาเมนู">
+   <div class="row" id="filters"></div><p class="note" id="mcount"></p><p class="note">ราคาเป็นค่าประมาณต่อ 1 ที่ตามปริมาณที่ใช้ เวลาซื้อยกแพ็กจะจ่ายมากกว่า และราคาต่างกันตามร้าน</p><div id="menus" style="display:grid;gap:10px"></div></div>
+ </div>
+ <div data-s="budget" hidden>
+  <div class="card"><h2>งบมื้อเที่ยง</h2>
+   <label class="f">วันฝึกงานต่อเดือน<input id="days" type="number" min="0" max="31" data-k="22"></label>
+   <label class="f">วันที่ห่อข้าว ต่อสัปดาห์ (0–5)<input id="box" type="number" min="0" max="5" data-k="3"></label>
+   <label class="f">ข้าวกล่อง บาท/มื้อ<input id="pbox" type="number" min="0" data-k="35"></label>
+   <label class="f">ซื้อกิน บาท/มื้อ<input id="pbuy" type="number" min="0" data-k="70"></label>
+   <div class="stats"><div>ค่าข้าวเที่ยง/เดือน<div class="big" id="cost"></div></div><div>ประหยัดกว่าซื้อทุกวัน<div class="big" id="save"></div></div></div>
+   <p class="note">ราคาตั้งต้นเป็นค่าสมมติ แก้ให้ตรงกับร้านแถวที่ฝึกงานได้</p></div>
+ </div>
+ <div data-s="safe" hidden>
+  <div class="card"><h2>เก็บข้าวกล่องให้ปลอดภัย</h2>
+   <div class="chk">🍱<span>เข้าตู้เย็นภายใน 2 ชั่วโมง ถ้าอากาศร้อนเกิน 32°C ภายใน 1 ชั่วโมง</span></div>
+   <div class="chk">❄️<span>กับข้าวปรุงแล้วอยู่ในตู้เย็นได้ 3–4 วัน ทำวันอาทิตย์ให้แช่แข็งของวันพฤหัสและศุกร์</span></div>
+   <div class="chk">🔥<span>อุ่นให้ร้อนทั่วถึง 74°C ก่อนกิน</span></div>
+   <div class="chk">👜<span>ถ้าที่ทำงานไม่มีตู้เย็น ใช้กระเป๋าเก็บความเย็นกับไอซ์แพ็ก</span></div>
+   <p class="note">อ้างอิงแนวทาง USDA / FoodSafety.gov</p></div>
+ </div>
+</section>
+
+<section id="work" hidden>
+<div class="row" id="wtabs"></div>
+<div data-w="task">
+ <div class="card"><h2>งานที่ต้องทำ</h2><button type="button" class="chip" id="tsample">เพิ่มเช็กลิสต์เตรียมฝึกงาน (ตัวอย่าง)</button>
+  <label class="f">ชื่องาน / สิ่งที่ต้องทำ<input id="tname" placeholder="เช่น สรุปข้อมูลผู้ใช้ส่งพี่เลี้ยง"></label>
+  <label class="f">หมวดงาน<select id="tcat"><option>งานประจำวัน</option><option>โปรเจกต์</option><option>เอกสารมหาวิทยาลัย</option><option>ส่งรายงาน</option><option>ประชุม / นัดหมาย</option></select></label>
+  <label class="f">ความสำคัญ<select id="tpri"><option>ปกติ</option><option>สำคัญ</option><option>ด่วน</option></select></label>
+  <label class="f">วันครบกำหนด<input id="tdue" type="date"></label><label class="f">เวลา (ถ้ามี)<input id="ttime" type="time"></label>
+  <button type="button" class="btn" id="tadd">+ เพิ่มงาน</button><p class="note" id="tmsg" role="status"></p></div>
+ <div class="card"><div class="row" id="tfilters"></div><p class="note" id="tcount"></p><div id="tasks" style="display:grid;gap:8px"></div></div>
+</div>
+<div data-w="log" hidden>
+ <div class="card"><h2>Daily Logbook</h2>
+  <label class="f">วันที่ปฏิบัติงาน<input id="ldate" type="date"></label>
+  <label class="f">ระดับพลังใจวันนี้<select id="lmood"><option>สดใส ได้เรียนรู้เยอะ</option><option>โอเค ไปได้เรื่อย ๆ</option><option>เหนื่อยนิดหน่อย</option><option>วันนี้หนักมาก</option></select></label>
+  <label class="f">งานที่ทำและทักษะที่ได้เรียนรู้<textarea id="ldone" rows="3"></textarea></label>
+  <label class="f">สิ่งที่อยากปรับปรุงครั้งหน้า (ถ้ามี)<input id="lfix"></label>
+  <button type="button" class="btn" id="ladd">บันทึก Logbook</button><p class="note" id="lmsg" role="status"></p></div>
+ <div class="card"><h3>บันทึกย้อนหลัง</h3><button type="button" class="chip" id="lcsv">ส่งออก Logbook (.csv)</button><textarea id="csvbox" rows="5" hidden readonly aria-label="ข้อมูล CSV"></textarea><div id="logs" style="display:grid;gap:8px"></div></div>
+</div>
+<div data-w="cal" hidden><div class="card"><div class="line" style="justify-content:space-between"><button type="button" class="mini" id="cprev" aria-label="เดือนก่อน">‹</button><h3 id="cmonth"></h3><button type="button" class="mini" id="cnext" aria-label="เดือนถัดไป">›</button></div><div id="dcal"></div><p class="note">แตะวันที่เพื่อเพิ่มงานส่งวันนั้น · จุดแดงคือมีงานต้องส่ง</p></div>
+<div class="card"><h2>กำหนดส่งทั้งหมด</h2><div id="dlist" style="display:grid;gap:8px"></div><button type="button" class="chip" id="ics">ส่งออกไปปฏิทินเครื่อง (.ics)</button><p class="note" id="icsmsg" role="status"></p></div></div>
+<div data-w="hours" hidden><div class="card"><h2>ชั่วโมงฝึกงานสะสม</h2>
+ <label class="f">ชั่วโมงที่ต้องครบ<input id="hgoal" type="number" min="1" data-k="400"></label><p class="big" id="hsum"></p><progress id="hbar"></progress>
+ <label class="f">วันที่<input id="hdate" type="date"></label><label class="f">เวลาเข้า<input id="hin" type="time" value="09:00"></label><label class="f">เวลาออก<input id="hout" type="time" value="18:00"></label><label class="f">พัก (นาที)<input id="hbrk" type="number" min="0" value="60"></label>
+ <button type="button" class="btn" id="hadd">บันทึกเวลา</button><p class="note" id="hmsg" role="status"></p><div id="hours" style="display:grid;gap:8px"></div></div></div>
+<div data-w="sum" hidden><div class="card"><h2>สรุปรายสัปดาห์</h2><p class="note">รวมจาก Logbook และงานที่เสร็จใน 7 วันล่าสุด</p><button type="button" class="btn" id="smake">สร้างสรุป</button><textarea id="sbox" rows="10" aria-label="สรุปรายสัปดาห์"></textarea><button type="button" class="chip" id="scopy">คัดลอก</button></div></div>
+<div data-w="team" hidden><div class="card"><h2>คนในทีม</h2><label class="f">ชื่อเล่น<input id="pn"></label><label class="f">ตำแหน่ง / ดูแลเรื่องอะไร<input id="pr"></label><button type="button" class="btn" id="padd">+ เพิ่ม</button><div id="team" style="display:grid;gap:8px"></div></div></div>
+<div data-w="word" hidden><div class="card"><h2>ศัพท์ออฟฟิศ</h2><input id="wq" type="search" placeholder="ค้นหาคำ" aria-label="ค้นหาศัพท์"><div id="words" style="display:grid;gap:8px"></div></div></div>
+<div data-w="focus" hidden><div class="card" style="text-align:center"><h2>จับเวลาโฟกัส</h2><p class="big" id="clock" style="font-size:52px">25:00</p><div class="row" style="justify-content:center"><button type="button" class="chip" data-min="25">โฟกัส 25 นาที</button><button type="button" class="chip" data-min="5">พัก 5 นาที</button><button type="button" class="chip" id="fstop">หยุด</button></div><p class="note" id="fmsg" role="status">เปิดหน้านี้ค้างไว้เพื่อดูเวลา ไม่มีเสียงเตือน</p></div></div>
+<div data-w="msg" hidden><div id="tpls"></div></div>
+<div data-w="note" hidden><div class="card"><h2>จดคำถามถึงพี่เลี้ยง</h2><textarea rows="8" data-k="" id="nwork" aria-label="บันทึกงาน"></textarea></div></div>
+</section>
+
+<section id="money" hidden>
+<div class="card"><h2>แบ่งเงินฝึกงาน</h2><div class="row" id="presets"></div>
+ <label class="f">งบประมาณ / เบี้ยเลี้ยงรวมต่อเดือน (บาท)<input id="incomer" type="range" min="0" max="30000" step="100"><input id="income" type="number" min="0" data-k="9500"></label>
+ <label class="f">จำนวนวันเข้าฝึกงานต่อเดือน<input id="daysr" type="range" min="1" max="31"><input id="days2" type="number" min="1" max="31"></label>
+ <label class="f"><span>1. จำเป็น (อาหาร + เดินทาง): <b id="v1"></b></span><input id="p1" type="range" min="0" max="100" step="5"></label>
+ <label class="f"><span>2. แฟชั่น / สังสรรค์ / ของใช้: <b id="v2"></b></span><input id="p2" type="range" min="0" max="100" step="5"></label>
+ <label class="f"><span>3. เงินออมสำรอง (คำนวณให้ครบ 100%): <b id="v3"></b></span><input id="p3" type="range" min="0" max="100" disabled></label></div>
+<div class="card"><div class="stats"><div>งบกินและเดินทางต่อวันฝึกงาน<div class="big" id="perday"></div></div><div>เป้าหมายเงินออมต่อเดือน<div class="big" id="saving"></div></div></div><p class="note" id="lunchline"></p></div>
+<div class="card"><h2>จดรายจ่ายจริง</h2>
+ <label class="f">จำนวนเงิน (บาท)<input id="eamt" type="number" min="0" inputmode="decimal"></label>
+ <label class="f">หมวด<select id="ecat"><option value="1">จำเป็น</option><option value="2">แฟชั่น / สังสรรค์ / ของใช้</option></select></label>
+ <label class="f">รายการ<input id="ename" placeholder="เช่น ค่า BTS"></label>
+ <button type="button" class="btn" id="eadd">+ บันทึกรายจ่าย</button><p class="note" id="emsg" role="status"></p><div id="bars" style="display:grid;gap:8px"></div><div id="exps" style="display:grid;gap:8px"></div></div>
+<div class="card"><h2>เป้าหมายออมเงิน</h2><label class="f">อยากได้อะไร<input id="gname" data-k="" placeholder="เช่น กระเป๋าทำงาน"></label><label class="f">ราคา (บาท)<input id="gamt" type="number" min="0" data-k=""></label><p id="gout"></p></div></section>
+<section id="style" hidden>
+<div class="row" id="stabs"></div>
+<div data-f="looks"><div class="row" id="lfilters" style="margin-top:12px"></div><div id="looks"></div></div>
+<div data-f="mix" hidden><div class="card" id="mixer"><h2>ห้องลองชุด</h2><div id="doll" style="text-align:center"></div>
+ <label class="f">ท่อนบน<select id="mtop"></select></label><label class="f">ท่อนล่าง<select id="mbot"></select></label>
+ <label class="f">รองเท้า<select id="mshoe"></select></label><label class="f">กระเป๋า<select id="mbag"></select></label>
+ <h3>เครื่องประดับ</h3><div class="row" id="jew"></div>
+ <h3>วงล้อสี</h3><div class="row" id="parts"></div>
+ <div id="wheel" aria-label="วงล้อสี แตะหรือลากเพื่อเลือกสี"><i id="knob"></i></div>
+ <label class="f">ความสว่าง<input id="val" type="range" min="10" max="100" value="100"></label><div class="row" id="dots"></div>
+ <label class="f">ใส่ชุดนี้วัน<select id="mday"></select></label><p class="note" id="mmsg" role="status"></p></div></div>
+<div data-f="shop" hidden><div class="card"><h2>ช้อปงบไม่เกิน ฿300</h2><p class="note">แตะเพื่อเปิดผลค้นหาที่กรองราคาไว้ ตรวจราคาและค่าส่งอีกครั้งในแอป</p><div id="finds" style="display:grid;gap:8px"></div></div>
+<div class="card"><h2>ร้านที่มีคนรีวิวไว้</h2><p class="note">ชื่อและราคามาจากโพสต์ใน Lemon8 ยังไม่ได้ตรวจสอบกับร้าน เช็กรีวิวก่อนสั่ง</p><div id="named" style="display:grid;gap:8px"></div></div>
+<div class="card"><h2>ร้านโปรดของฉัน</h2><label class="f">ชื่อร้าน<input id="sn"></label><label class="f">ลิงก์ (https://…)<input id="su" type="url"></label><button type="button" class="btn" id="sadd">+ เก็บร้าน</button><p class="note" id="smsg" role="status"></p><div id="myshops" style="display:grid;gap:8px"></div></div></div>
+<div data-f="week" hidden><div class="card"><h2>ชุดประจำสัปดาห์</h2><div id="outfits" style="display:grid;gap:8px"></div></div></div>
+</section>
+<section id="more" hidden>
+<div class="card"><h2>หัวข้อต่อยอด</h2><p class="note">ปักหมุดหัวข้อที่สนใจ หัวข้อที่ปักจะขึ้นมาอยู่บนสุด และขึ้นในหน้าวันนี้</p><label class="f">อยากให้มีหัวข้ออะไรอีก<input id="nt"></label><button type="button" class="chip" id="ntadd">+ เพิ่มหัวข้อของฉัน</button></div>
+<div id="topics" style="display:grid;grid-column:1/-1">
+<div class="card topic" data-t="fare"><h3>คำนวณค่ารถ (BTS / MRT / รถเมล์)</h3><button type="button" class="chip pin"></button><details><summary>เปิดใช้</summary>
+<label class="f">ค่าโดยสารต่อเที่ยว (บาท)<input id="fare" type="number" min="0" data-k=""></label><label class="f">จำนวนเที่ยวต่อวัน<input id="trips" type="number" min="0" data-k="2"></label><label class="f">ราคาแพ็กเกจ (ถ้ามี)<input id="pk" type="number" min="0" data-k=""></label><label class="f">แพ็กเกจได้กี่เที่ยว<input id="pkn" type="number" min="0" data-k=""></label><p id="fareout"></p><p class="note">ใส่ราคาตามเส้นทางจริงของคุณ คิดจากจำนวนวันฝึกงานในหมวดเงิน</p></details></div>
+<div class="card topic" data-t="stretch"><h3>ยืดเหยียดระหว่างวัน (Office syndrome)</h3><button type="button" class="chip pin"></button><details><summary>เปิดใช้</summary><div data-ck="st"></div><p class="note">ทำช้า ๆ ไม่กลั้นหายใจ ถ้าเจ็บ ชา หรือเวียนหัวให้หยุด และถ้าปวดเรื้อรังควรพบแพทย์หรือนักกายภาพ</p></details></div>
+<div class="card topic" data-t="report"><h3>เล่มสหกิจศึกษาและพรีเซนต์ปิดโปรเจกต์</h3><button type="button" class="chip pin"></button><details><summary>เปิดใช้</summary><div data-ck="rp"></div><p class="note">โครง 5 บทเป็นแบบที่พบบ่อย ให้ยึดแม่แบบของมหาวิทยาลัยคุณเป็นหลัก ดึงบันทึกมาใช้ได้จาก Logbook (ส่งออก .csv)</p></details></div>
+<div class="card topic" data-t="resume"><h3>อัปเดตเรซูเม่และต่อยอดหลังฝึกงาน</h3><button type="button" class="chip pin"></button><details><summary>เปิดใช้</summary><div data-ck="rs"></div><p class="note">ให้ AI ช่วยร่างเรซูเม่จาก Logbook ได้ที่หน้าวันนี้</p></details></div>
+</div><div class="card"><h2>ของในกระเป๋าวันทำงาน</h2><div id="bag" style="display:grid;gap:8px"></div><button type="button" class="chip" id="bagreset">เริ่มติ๊กใหม่สำหรับวันพรุ่งนี้</button></div>
+<div class="card"><h2>อื่น ๆ</h2><p class="note">พื้นที่จดเรื่องที่อยากเพิ่มเป็นหมวดใหม่ในอนาคต</p><textarea rows="6" data-k="" id="nmore" aria-label="โน้ตอื่น ๆ"></textarea></div></section>
+<p class="note" style="text-align:center;margin-top:14px">ข้อมูลบันทึกในเครื่อง และซิงก์กับบัญชี Claude ของคุณเมื่อใช้ได้ (รูปสติกเกอร์อยู่เฉพาะเครื่องที่เพิ่ม)</p>
+</main>
+<div id="deco" hidden><div class="line"><strong>แต่งห้อง</strong><button type="button" class="chip" id="ddone">เสร็จแล้ว</button></div>
+<label class="f">ชื่อห้อง<input id="dtitle" maxlength="40"></label><label class="f">คำบรรยาย<input id="dsub" maxlength="80"></label>
+<div class="row" id="themes"></div><div class="row" id="palette"></div><label class="f">ใช้รูปของฉันเป็นสติกเกอร์<input id="dfile" type="file" accept="image/*"></label>
+<label class="f" for="dpaste">หรือวางรูปที่คัดลอกมา</label><div id="dpaste" contenteditable="true" role="textbox" aria-label="ช่องวางรูป" data-hint="กดค้างตรงนี้ แล้วเลือก วาง"></div>
+<div class="row"><button type="button" class="chip" data-st="big">ใหญ่ขึ้น</button><button type="button" class="chip" data-st="small">เล็กลง</button><button type="button" class="chip" data-st="rot">หมุน</button><button type="button" class="chip" data-st="del">ลบ</button></div><p class="note" id="dmsg" role="status">แตะสติกเกอร์เพื่อเพิ่ม แล้วลากไปวางบนหน้า สติกเกอร์แยกตามหมวด</p></div>
+<nav aria-label="หมวด"><div id="dock"></div></nav>
+<script>
+const $=id=>document.getElementById(id), KEY='intern-room-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.week=S.week||['','','','',''];S.chk=S.chk||{};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+let last=null,linked=null,timer2,remote=null;
+const core=o=>JSON.stringify(Object.keys(o).filter(k=>!['t','base','dirty','stk'].includes(k)).sort().map(k=>[k,o[k]]).concat([(o.stk||[]).filter(k=>!k.img)]));
+const save=()=>{if(last!==null){const c=core(S);if(c!==last){last=c;S.dirty=true;if(linked){clearTimeout(timer2);timer2=setTimeout(push,1500)}}}return store()};
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+// name, type, ingredients, how
+const M=[["กะเพราไก่ไข่ดาว","กระทะ","อกไก่,ใบกะเพรา,กระเทียม,พริก,ไข่ไก่","โขลกกระเทียมพริกแล้วผัดให้หอม;ใส่ไก่สับผัดจนสุก ปรุงซอสหอยนางรมและน้ำปลา;ใส่กะเพราปิดไฟ ทอดไข่ดาวแยก","ผัด"],["กะเพราหมูสับ","กระทะ","หมูสับ,ใบกะเพรา,กระเทียม,พริก","ผัดกระเทียมพริกให้หอม;ใส่หมูผัดจนสุก ปรุงรส;ใส่กะเพราคลุกแล้วปิดไฟ","ผัด"],["ไก่ผัดขิง","กระทะ","อกไก่,ขิง,เห็ดหูหนู,หอมใหญ่","ผัดขิงและกระเทียมให้หอม;ใส่ไก่ผัดจนสุก;ใส่ผัก ปรุงซีอิ๊ว ผัดต่อ 2 นาที","ผัด"],["ผัดผักรวมหมู","กระทะ","หมูสไลซ์,บรอกโคลี,แครอท","ผัดหมูจนสุก;ใส่แครอทก่อน ตามด้วยบรอกโคลี;เติมน้ำเล็กน้อย ปรุงซอสหอยนางรม","ผัด"],["หมูผัดพริกแกง","กระทะ","หมูสไลซ์,พริกแกง,ถั่วฝักยาว,ใบมะกรูด","ผัดพริกแกงกับน้ำมันให้หอม;ใส่หมูผัดจนสุก;ใส่ถั่วฝักยาว ปรุงน้ำตาลและน้ำปลา โรยใบมะกรูด","ผัด"],["หมูผัดเปรี้ยวหวาน","กระทะ","หมูสันใน,สับปะรด,แตงกวา,มะเขือเทศ","ผัดหมูให้สุก;ใส่ซอสมะเขือเทศ น้ำตาล น้ำส้มสายชู;ใส่ผักและสับปะรดผัดพอสลด","ผัด"],["ไก่ผัดเม็ดมะม่วง","กระทะ","อกไก่,เม็ดมะม่วง,หอมใหญ่,พริกแห้ง","ผัดไก่จนสุก;ใส่หอมใหญ่และซอสปรุงรส;ใส่เม็ดมะม่วงและพริกแห้งคลุกเร็ว ๆ","ผัด"],["กุ้งผัดบรอกโคลี","กระทะ","กุ้ง,บรอกโคลี,กระเทียม","ผัดกระเทียมให้หอม;ใส่กุ้งผัดจนเปลี่ยนสีทั้งตัว;ใส่บรอกโคลีลวก ปรุงรส","ผัด"],["หมูผัดกิมจิ","กระทะ","หมูสามชั้น,กิมจิ,หอมใหญ่","ผัดหมูจนสุกเกรียมนิด ๆ;ใส่หอมใหญ่และกิมจิ;เติมน้ำตาลเล็กน้อย ผัด 3 นาที","ผัด"],["ผัดถั่วงอกเต้าหู้","กระทะ","เต้าหู้แข็ง,ถั่วงอก,กุยช่าย","จี่เต้าหู้ให้เหลือง;ใส่ถั่วงอกและกุยช่าย ใช้ไฟแรง;ปรุงซีอิ๊วแล้วตักขึ้นเร็ว ๆ","ผัด"],["ฟักทองผัดไข่","กระทะ","ฟักทอง,ไข่ไก่,กระเทียม","ผัดกระเทียม ใส่ฟักทองและน้ำเล็กน้อย ปิดฝาจนนุ่ม;ตอกไข่ลงไป;คนจนไข่สุก ปรุงรส","ผัด"],["กะหล่ำปลีผัดน้ำปลา","กระทะ","กะหล่ำปลี,กระเทียม,หมูสับ","ผัดกระเทียมและหมูจนสุก;ใส่กะหล่ำปลีไฟแรง;เหยาะน้ำปลาข้างกระทะแล้วคลุก","ผัด"],["หมูผัดพริกไทยดำ","กระทะ","หมูสไลซ์,พริกหยวก,หอมใหญ่,พริกไทยดำ","ผัดหมูจนสุก;ใส่หอมใหญ่และพริกหยวก;ปรุงซอสและพริกไทยดำ","ผัด"],["ไก่ผัดซอสเกาหลี","กระทะ","สะโพกไก่,โคชูจัง,หอมใหญ่,งาขาว","หมักไก่กับโคชูจัง ซีอิ๊ว น้ำตาล;ผัดไฟกลางจนสุกถึงด้านใน;ใส่หอมใหญ่ โรยงา","ผัด"],["วุ้นเส้นผัดไข่","กระทะ","วุ้นเส้น,ไข่ไก่,ผักกาดขาว,แครอท","แช่วุ้นเส้นให้นุ่ม;ผัดไข่และผัก;ใส่วุ้นเส้น ซอสปรุงรส และน้ำเล็กน้อย","ผัด"],["ผัดซีอิ๊วหมู","กระทะ","เส้นใหญ่,หมูสไลซ์,คะน้า,ไข่ไก่","ผัดหมูจนสุก ดันข้างแล้วใส่ไข่;ใส่เส้นกับซีอิ๊วดำ;ใส่คะน้าผัดจนนุ่ม","ผัด"],["มาม่าผัดขี้เมา","กระทะ","บะหมี่กึ่งสำเร็จรูป,หมูสับ,ใบกะเพรา,พริก","ลวกเส้นครึ่งสุก;ผัดพริกกระเทียมกับหมูจนสุก;ใส่เส้นและกะเพรา ปรุงรส","ผัด"],["สปาเกตตีขี้เมาทูน่า","กระทะ","สปาเกตตี,ทูน่ากระป๋อง,ใบกะเพรา,พริก","ต้มเส้นแล้วสะเด็ดน้ำ;ผัดพริกกระเทียมให้หอม;ใส่ทูน่า เส้น กะเพรา ปรุงรส","ผัด"],["ไข่เจียวหมูสับ","กระทะ","ไข่ไก่,หมูสับ","ตีไข่กับหมูสับและซีอิ๊ว;ตั้งน้ำมันไฟกลาง เทไข่;กลับด้านจนหมูสุกทั่ว","ทอดและย่าง"],["หมูทอดกระเทียม","กระทะ","หมูสันคอ,กระเทียม","หมักหมูกับกระเทียม ซอส พริกไทย 15 นาที;ทอดไฟกลางสองด้าน;เช็กว่าสุกด้านใน แล้วเจียวกระเทียมโรย","ทอดและย่าง"],["ไก่ทอดน้ำปลา","กระทะ","ปีกไก่,น้ำปลา,แป้งทอดกรอบ","หมักไก่กับน้ำปลา 30 นาที;คลุกแป้งบาง ๆ;ทอดไฟกลางจนสุกถึงกระดูก","ทอดและย่าง"],["อกไก่ย่างพริกไทย","กระทะ","อกไก่,พริกไทย,ผักสลัด","แล่อกไก่ให้หนาเท่ากัน หมักเกลือพริกไทย;ย่างด้านละ 4–6 นาทีจนสุก;พักไว้ก่อนหั่น","ทอดและย่าง"],["หมูปิ้งกระทะ","กระทะ","หมูสันคอ,กระเทียม,นมข้นจืด","หมักหมูกับซอส กระเทียม นมข้นจืด;จี่ในกระทะไฟกลาง;กลับจนสุกเกรียมสวย","ทอดและย่าง"],["ปลาแซลมอนย่างเกลือ","กระทะ","แซลมอน,เกลือ,เลมอน","ซับปลาให้แห้ง โรยเกลือ;ย่างด้านหนังก่อน;กลับด้านจนสุก บีบเลมอน","ทอดและย่าง"],["ปลาทูทอด","กระทะ","ปลาทู,น้ำพริก,ผักลวก","ซับปลาให้แห้ง;ทอดไฟกลางจนหนังเหลือง;กินกับน้ำพริกและผักลวก","ทอดและย่าง"],["ไข่ม้วนแครอท","กระทะ","ไข่ไก่,แครอท,ต้นหอม","ตีไข่กับผักซอย;เทบาง ๆ แล้วม้วน ทำซ้ำเป็นชั้น;หั่นเป็นชิ้น","ทอดและย่าง"],["ลูกชิ้นหมูจี่ซอส","กระทะ","หมูสับ,กระเทียม,ซอสเทอริยากิ","นวดหมูกับกระเทียมแล้วปั้นก้อน;จี่จนสุกทั่ว;ราดซอส เคี่ยวให้เคลือบ","ทอดและย่าง"],["ไก่เทอริยากิ","กระทะ","สะโพกไก่,ซอสเทอริยากิ,งาขาว","จี่ไก่ด้านหนังจนกรอบ;กลับด้านจนสุก;ใส่ซอส เคี่ยวจนข้น โรยงา","ทอดและย่าง"],["ไข่ลูกเขย","กระทะ","ไข่ไก่,หอมแดง,น้ำมะขาม,น้ำตาลปึก","ต้มไข่ 10 นาทีแล้วปอก;ทอดผิวให้เหลือง;เคี่ยวน้ำตาล น้ำปลา มะขาม แล้วราด","ทอดและย่าง"],["เต้าหู้ทรงเครื่อง","กระทะ","เต้าหู้ไข่,หมูสับ,เห็ดหอม","ทอดเต้าหู้ให้เหลือง;ผัดหมูกับเห็ดจนสุก;เติมซอสและน้ำแป้ง แล้วราดเต้าหู้","ทอดและย่าง"],["ข้าวผัดทูน่า","กระทะ","ทูน่ากระป๋อง,ไข่ไก่,แครอท,ข้าวสวย","ผัดไข่ให้สุก;ใส่แครอท ข้าว ทูน่า;ปรุงซีอิ๊ว ผัดให้ร้อนทั่ว","ข้าวจานเดียว"],["ข้าวผัดไข่","กระทะ","ไข่ไก่,ข้าวสวย,ต้นหอม","ผัดไข่พอเป็นก้อน;ใส่ข้าวผัดไฟแรง;ปรุงรส โรยต้นหอม","ข้าวจานเดียว"],["ข้าวผัดกิมจิ","กระทะ","กิมจิ,ข้าวสวย,แฮม,ไข่ไก่","ผัดกิมจิกับแฮม;ใส่ข้าวผัดให้เข้ากัน;โปะไข่ดาว","ข้าวจานเดียว"],["ข้าวผัดกุ้ง","กระทะ","กุ้ง,ข้าวสวย,ไข่ไก่,หอมใหญ่","ผัดกุ้งจนสุกแล้วพักไว้;ผัดไข่ หอมใหญ่ ข้าว;ใส่กุ้งกลับ ปรุงรส","ข้าวจานเดียว"],["ข้าวผัดน้ำพริกเผา","กระทะ","หมูสับ,น้ำพริกเผา,ข้าวสวย","ผัดหมูจนสุก;ใส่น้ำพริกเผา;ใส่ข้าวผัดให้สีเสมอกัน","ข้าวจานเดียว"],["ข้าวคลุกกะปิประยุกต์","กระทะ","กะปิ,ข้าวสวย,หมูสับ,ถั่วฝักยาว","ผัดกะปิกับข้าว;ผัดหมูกับซีอิ๊วหวานจนสุก;จัดกับถั่วฝักยาวซอย","ข้าวจานเดียว"],["ข้าวหน้าไก่เทอริยากิ","กระทะ","อกไก่,หอมใหญ่,ซอสเทอริยากิ,ข้าวสวย","ผัดหอมใหญ่จนใส;ใส่ไก่จนสุก;ใส่ซอสแล้วราดข้าว","ข้าวจานเดียว"],["ข้าวกะเพราเต้าหู้เห็ด","กระทะ","เต้าหู้แข็ง,เห็ดออรินจิ,ใบกะเพรา,พริก","จี่เต้าหู้และเห็ด;ใส่พริกกระเทียมและซอส;ใส่กะเพราแล้วปิดไฟ","ข้าวจานเดียว"],["ข้าวหน้าหมูกระเทียมไข่ข้น","กระทะ","หมูสไลซ์,กระเทียม,ไข่ไก่,ข้าวสวย","ผัดหมูกระเทียมจนสุก;คนไข่ไฟอ่อนจนสุกนุ่ม;จัดบนข้าว","ข้าวจานเดียว"],["ต้มจืดเต้าหู้หมูสับ","หม้อ","เต้าหู้ไข่,หมูสับ,ผักกาดขาว","ต้มน้ำซุปให้เดือด;ใส่หมูปั้นต้มจนสุก;ใส่ผักและเต้าหู้ ปรุงซีอิ๊ว","ต้มและแกง"],["ต้มยำไก่","หม้อ","อกไก่,เห็ดฟาง,ตะไคร้,ใบมะกรูด,มะนาว","ต้มน้ำกับตะไคร้ใบมะกรูด;ใส่ไก่และเห็ดจนสุก;ปิดไฟ ปรุงน้ำปลา มะนาว พริก","ต้มและแกง"],["ต้มข่าไก่","หม้อ","อกไก่,กะทิ,ข่า,เห็ดฟาง","ต้มกะทิกับข่าตะไคร้ไฟอ่อน;ใส่ไก่และเห็ดจนสุก;ปรุงน้ำปลา มะนาว","ต้มและแกง"],["แกงเขียวหวานไก่","หม้อ","อกไก่,พริกแกงเขียวหวาน,กะทิ,มะเขือ","ผัดพริกแกงกับหัวกะทิ;ใส่ไก่จนสุก;เติมกะทิ มะเขือ ปรุงรส ใส่โหระพา","ต้มและแกง"],["พะแนงหมู","หม้อ","หมูสไลซ์,พริกแกงพะแนง,กะทิ,ใบมะกรูด","ผัดพริกแกงกับกะทิจนแตกมัน;ใส่หมูจนสุก;เคี่ยวให้ข้น โรยใบมะกรูด","ต้มและแกง"],["แกงจืดวุ้นเส้น","หม้อ","วุ้นเส้น,หมูสับ,แครอท,คื่นช่าย","ต้มน้ำซุป ใส่หมูจนสุก;ใส่แครอทและวุ้นเส้น;โรยคื่นช่าย","ต้มและแกง"],["ไข่พะโล้","หม้อ","ไข่ไก่,หมูสามชั้น,ผงพะโล้,ซีอิ๊วดำ","ต้มไข่แล้วปอก;ผัดหมูกับน้ำตาลและผงพะโล้;เติมน้ำ ใส่ไข่ เคี่ยว 40 นาที","ต้มและแกง"],["แกงกะหรี่ญี่ปุ่น","หม้อ","อกไก่,มันฝรั่ง,แครอท,ก้อนแกงกะหรี่","ผัดไก่และผัก;เติมน้ำต้มจนนุ่มและไก่สุก;ปิดไฟ ใส่ก้อนแกงแล้วเคี่ยวต่อ","ต้มและแกง"],["ซุปมะเขือเทศไข่","หม้อ","มะเขือเทศ,ไข่ไก่,ต้นหอม","ผัดมะเขือเทศจนนุ่ม;เติมน้ำต้มให้เดือด;เทไข่เป็นสาย ปรุงรส","ต้มและแกง"],["ต้มเลือดหมูตำลึง","หม้อ","หมูสับ,ตำลึง,กระเทียมเจียว","ต้มน้ำซุปให้เดือด;ใส่หมูจนสุก;ใส่ตำลึง โรยกระเทียมเจียว","ต้มและแกง"],["แกงส้มผักรวม","หม้อ","กุ้ง,พริกแกงส้ม,ผักรวม,น้ำมะขาม","ละลายพริกแกงในน้ำเดือด;ใส่ผักแข็งก่อน;ใส่กุ้งจนสุก ปรุงมะขาม น้ำปลา น้ำตาล","ต้มและแกง"],["มัสมั่นไก่","หม้อ","น่องไก่,พริกแกงมัสมั่น,กะทิ,มันฝรั่ง","ผัดพริกแกงกับกะทิ;ใส่ไก่และมันฝรั่ง;เคี่ยวจนไก่สุกเปื่อย ปรุงรส","ต้มและแกง"],["อกไก่อบซอส","ไมโครเวฟ","อกไก่,ฟักทอง","หั่นไก่และฟักทองบาง คลุกซอส;ปิดฝาเว้นช่อง เวฟ 3 นาที;กลับชิ้น เวฟต่อจนไก่สุกทั่ว","ไมโครเวฟ"],["ไข่ตุ๋นหมูสับ","ไมโครเวฟ","ไข่ไก่,หมูสับ,ต้นหอม","ตีไข่กับน้ำ 1:1 ใส่หมู;ปิดฝาเว้นช่อง เวฟไฟกลางรอบละ 1 นาที;ทำจนไข่ตั้งตัวและหมูสุก","ไมโครเวฟ"],["ปลานึ่งซีอิ๊วไมโครเวฟ","ไมโครเวฟ","ปลาดอรี่,ขิง,ซีอิ๊วขาว,ต้นหอม","วางปลาในจานลึก โรยขิง;ปิดฝาเว้นช่อง เวฟ 3–4 นาที;เช็กว่าเนื้อขาวขุ่นทั่ว ราดซีอิ๊ว","ไมโครเวฟ"],["ผักนึ่งไมโครเวฟ","ไมโครเวฟ","บรอกโคลี,แครอท,ข้าวโพดอ่อน","หั่นผักใส่ชาม พรมน้ำ;ปิดฝาเว้นช่อง เวฟ 2–3 นาที;โรยเกลือหรือจิ้มซอส","ไมโครเวฟ"],["ข้าวโอ๊ตหมูสับ","ไมโครเวฟ","ข้าวโอ๊ต,หมูสับ,ขิง","ใส่หมูกับน้ำ เวฟจนสุก;ใส่ข้าวโอ๊ต คนให้เข้ากัน;เวฟต่อ 1–2 นาที ปรุงรส","ไมโครเวฟ"],["มักกะโรนีชีส","ไมโครเวฟ","มักกะโรนี,นมสด,ชีส","เวฟมักกะโรนีกับน้ำจนนุ่ม;เทน้ำออก ใส่นมและชีส;เวฟสั้น ๆ แล้วคน","ไมโครเวฟ"],["มันบดไข่","ไมโครเวฟ","มันฝรั่ง,ไข่ต้ม,นมสด","หั่นมันฝรั่งพรมน้ำ เวฟจนนุ่ม;บดกับนมและเกลือ;กินกับไข่ต้ม","ไมโครเวฟ"],["ลาบเห็ดไมโครเวฟ","ไมโครเวฟ","เห็ดรวม,ข้าวคั่ว,หอมแดง,มะนาว","ฉีกเห็ด เวฟปิดฝา 2–3 นาที;เทน้ำส่วนเกิน;ปรุงมะนาว น้ำปลา พริกป่น ข้าวคั่ว","ไมโครเวฟ"],["ไก่นึ่งเห็ดหอม","ไมโครเวฟ","สะโพกไก่,เห็ดหอม,ซอสหอยนางรม","หั่นไก่ชิ้นเล็ก หมักซอส;ปิดฝาเว้นช่อง เวฟ 3 นาที;คนแล้วเวฟต่อจนสุกทั่ว","ไมโครเวฟ"],["โจ๊กข้าวสวยไข่","ไมโครเวฟ","ข้าวสวย,ไข่ไก่,ซุปก้อน,ขิง","ผสมข้าว น้ำ ซุปก้อน เวฟจนเดือด;ตอกไข่ เจาะไข่แดง;เวฟทีละ 30 วินาทีจนไข่สุก","ไมโครเวฟ"],["ข้าวอบแซลมอนกระป๋อง","หม้อหุงข้าว","แซลมอนกระป๋อง,ข้าวโพด,แครอท","ซาวข้าว เติมน้ำตามปกติ;วางแซลมอนและผักด้านบน;หุงแล้วคลุกซีอิ๊ว","หม้อหุงข้าว"],["ข้าวมันไก่หม้อหุง","หม้อหุงข้าว","อกไก่,กระเทียม,ขิง,แตงกวา","ผัดหรือคลุกข้าวกับกระเทียมขิง;วางไก่บนข้าวแล้วหุง;เช็กว่าไก่สุกก่อนหั่น กินกับแตงกวา","หม้อหุงข้าว"],["ข้าวอบกุนเชียงเห็ดหอม","หม้อหุงข้าว","กุนเชียง,เห็ดหอม,ข้าวสาร","ซาวข้าว ใส่น้ำและซีอิ๊ว;วางกุนเชียงและเห็ด;หุงจนสุกแล้วคลุก","หม้อหุงข้าว"],["ข้าวอบไก่ซีอิ๊ว","หม้อหุงข้าว","สะโพกไก่,แครอท,ข้าวสาร","หมักไก่ชิ้นเล็กกับซีอิ๊ว;วางบนข้าวพร้อมแครอท;หุงและเช็กว่าไก่สุก","หม้อหุงข้าว"],["ข้าวอบฟักทองหมูสับ","หม้อหุงข้าว","ฟักทอง,หมูสับ,ข้าวสาร","ปั้นหมูเป็นก้อนเล็ก;วางกับฟักทองบนข้าว;หุงจนหมูสุก ปรุงรส","หม้อหุงข้าว"],["ข้าวมันกะทิไก่","หม้อหุงข้าว","กะทิ,อกไก่,ข้าวสาร","ใช้กะทิแทนน้ำบางส่วน ใส่เกลือ;วางไก่หั่นบาง;หุงจนสุก","หม้อหุงข้าว"],["ข้าวอบมะเขือเทศไส้กรอก","หม้อหุงข้าว","มะเขือเทศ,ไส้กรอก,ข้าวสาร","ซาวข้าว ลดน้ำลงเล็กน้อย;วางมะเขือเทศและไส้กรอก;หุงแล้วบี้มะเขือเทศคลุก","หม้อหุงข้าว"],["ไก่ตุ๋นหม้อหุง","หม้อหุงข้าว","น่องไก่,หัวไชเท้า,เห็ดหอม","ใส่ทุกอย่างกับน้ำและซีอิ๊ว;กดหุง;อุ่นต่อจนไก่เปื่อยและสุก","หม้อหุงข้าว"],["สลัดทูน่าแซนด์วิช","ไม่ใช้เตา","ขนมปัง,ทูน่ากระป๋อง,ผักสลัด,มายองเนส","คลุกทูน่ากับมายองเนส;วางผักบนขนมปัง;ประกบแล้วห่อ แช่เย็นไว้","สลัดและแซนด์วิช"],["สลัดอกไก่","ไม่ใช้เตา","อกไก่ต้มสำเร็จ,ผักสลัด,มะเขือเทศ,น้ำสลัด","ล้างและสะเด็ดผัก;ฉีกไก่ใส่กล่อง;แยกน้ำสลัดไว้ราดตอนกิน","สลัดและแซนด์วิช"],["แซนด์วิชไข่","ไม่ใช้เตา","ไข่ต้ม,ขนมปัง,มายองเนส","บดไข่ต้มสุกกับมายองเนส;ปรุงเกลือพริกไทย;ประกบขนมปัง แช่เย็น","สลัดและแซนด์วิช"],["ยำวุ้นเส้นกุ้งต้ม","ไม่ใช้เตา","วุ้นเส้น,กุ้งต้มสุก,หอมใหญ่,มะนาว","แช่วุ้นเส้นด้วยน้ำร้อนจนนุ่ม;ผสมน้ำยำ;คลุกกับกุ้งและผัก","สลัดและแซนด์วิช"],["ยำทูน่า","ไม่ใช้เตา","ทูน่ากระป๋อง,หอมแดง,พริก,มะนาว","สะเด็ดทูน่า;ซอยหอมและพริก;คลุกมะนาว น้ำปลา น้ำตาล","สลัดและแซนด์วิช"],["ส้มตำแตงกวา","ไม่ใช้เตา","แตงกวา,มะเขือเทศ,กระเทียม,ถั่วลิสง","สับหรือขูดแตงกวา;ผสมมะนาว น้ำปลา น้ำตาล กระเทียม;คลุกแล้วโรยถั่ว","สลัดและแซนด์วิช"],["แรปไก่ผัก","ไม่ใช้เตา","แผ่นแป้งตอร์ตียา,อกไก่ต้มสำเร็จ,ผักสลัด,โยเกิร์ต","ทาโยเกิร์ตปรุงรสบนแป้ง;เรียงไก่และผัก;ม้วนแน่นแล้วตัดครึ่ง","สลัดและแซนด์วิช"],["โอเวอร์ไนต์โอ๊ต","ไม่ใช้เตา","ข้าวโอ๊ต,นมสด,โยเกิร์ต,กล้วย","ผสมโอ๊ต นม โยเกิร์ตในกระปุก;ปิดฝาแช่ตู้เย็นข้ามคืน;ใส่กล้วยก่อนกิน","สลัดและแซนด์วิช"],["โยเกิร์ตผลไม้กราโนล่า","ไม่ใช้เตา","โยเกิร์ต,ผลไม้,กราโนล่า","ตักโยเกิร์ตใส่กระปุก;ใส่ผลไม้;แยกกราโนล่าไว้ให้กรอบ","สลัดและแซนด์วิช"],["สลัดข้าวโพดไข่ต้ม","ไม่ใช้เตา","ข้าวโพด,ไข่ต้ม,แครอท,น้ำสลัด","ฝานข้าวโพดต้มสุก;หั่นไข่และแครอท;คลุกน้ำสลัดตอนกิน","สลัดและแซนด์วิช"],["ไก่ผัดพริกหยวก","กระทะ","อกไก่,พริกหยวก,หอมใหญ่","ผัดกระเทียมแล้วใส่ไก่จนสุก;ใส่พริกหยวกและหอมใหญ่;ปรุงซอสหอยนางรม","ผัด"],["หมูผัดขิง","กระทะ","หมูสไลซ์,ขิง,หอมใหญ่","ผัดขิงให้หอม;ใส่หมูผัดจนสุก;ปรุงซีอิ๊วและน้ำตาลเล็กน้อย","ผัด"],["เห็ดผัดเนยกระเทียม","กระทะ","เห็ดรวม,เนย,กระเทียม","ละลายเนย ผัดกระเทียม;ใส่เห็ดไฟแรงจนน้ำแห้ง;ปรุงซีอิ๊วและพริกไทย","ผัด"],["ผัดบวบใส่ไข่","กระทะ","บวบ,ไข่ไก่,กระเทียม","ผัดกระเทียม ใส่บวบ;เติมน้ำเล็กน้อยจนบวบนุ่ม;ใส่ไข่ คนจนสุก","ผัด"],["ทอดมันข้าวโพด","กระทะ","ข้าวโพด,แป้งทอดกรอบ,ไข่ไก่","ผสมข้าวโพด แป้ง ไข่;ตักลงทอดไฟกลาง;กลับจนเหลืองกรอบ","ทอดและย่าง"],["ไก่จ๊อกระทะ","กระทะ","ไก่สับ,แครอท,รากผักชี","ผสมไก่กับแครอทและเครื่องปรุง;ปั้นแผ่นเล็ก;จี่สองด้านจนสุกถึงกลาง","ทอดและย่าง"],["ข้าวผัดปลากระป๋อง","กระทะ","ปลากระป๋อง,ข้าวสวย,หอมใหญ่,พริก","ผัดหอมใหญ่และพริก;ใส่ปลาและข้าว;ผัดให้ร้อนทั่ว บีบมะนาว","ข้าวจานเดียว"],["ข้าวผัดอเมริกันกล่อง","กระทะ","ข้าวสวย,ไส้กรอก,ลูกเกด,ซอสมะเขือเทศ","จี่ไส้กรอกแล้วพักไว้;ผัดข้าวกับซอสและลูกเกด;จัดคู่กับไส้กรอกและไข่ดาว","ข้าวจานเดียว"],["ยากิโซบะหมู","กระทะ","เส้นยากิโซบะ,หมูสไลซ์,กะหล่ำปลี","ผัดหมูจนสุก;ใส่กะหล่ำ;ใส่เส้นและซอส ผัดจนเข้ากัน","ข้าวจานเดียว"],["ต้มจับฉ่าย","หม้อ","หมูสามชั้น,ผักกาดเขียว,หัวไชเท้า,เห็ดหอม","ผัดหมูกับกระเทียม;ใส่ผักและน้ำ;เคี่ยวไฟอ่อนจนนุ่ม","ต้มและแกง"],["แกงเลียงกุ้ง","หม้อ","กุ้ง,ฟักทอง,บวบ,ใบแมงลัก","ละลายเครื่องแกงเลียงในน้ำเดือด;ใส่ผักแข็งก่อน;ใส่กุ้งจนสุก โรยแมงลัก","ต้มและแกง"],["เต้าหู้นึ่งซีอิ๊ว","ไมโครเวฟ","เต้าหู้ไข่,เห็ดเข็มทอง,ต้นหอม","จัดเต้าหู้และเห็ดในจาน;ปิดฝาเว้นช่อง เวฟ 3 นาที;ราดซีอิ๊ว โรยต้นหอม","ไมโครเวฟ"],["หมูอบวุ้นเส้นไมโครเวฟ","ไมโครเวฟ","วุ้นเส้น,หมูสับ,คื่นช่าย","แช่วุ้นเส้น คลุกซอส;วางหมูกระจายบาง ๆ ปิดฝาเว้นช่อง;เวฟทีละ 2 นาที คนจนหมูสุก","ไมโครเวฟ"],["ข้าวอบเผือกหมูสับ","หม้อหุงข้าว","เผือก,หมูสับ,ข้าวสาร","หั่นเผือกเต๋า;วางเผือกและหมูบนข้าว;หุงจนหมูและเผือกสุก","หม้อหุงข้าว"],["ข้าวอบธัญพืชไก่","หม้อหุงข้าว","อกไก่,ข้าวโพด,ถั่วลันเตา,ข้าวสาร","ซาวข้าว ปรุงเกลือ;วางไก่หั่นเล็กและธัญพืช;หุงจนไก่สุก","หม้อหุงข้าว"],["แซนด์วิชแฮมชีส","ไม่ใช้เตา","ขนมปัง,แฮม,ชีส,แตงกวา","ทาซอสบนขนมปัง;เรียงแฮม ชีส แตงกวา;ประกบ ห่อ แล้วแช่เย็น","สลัดและแซนด์วิช"],["โซบะเย็น","ไม่ใช้เตา","โซบะต้มสำเร็จ,ซอสโซบะ,สาหร่าย,ต้นหอม","ใส่เส้นลงกล่อง;แยกซอสไว้;โรยสาหร่ายและต้นหอมตอนกิน","สลัดและแซนด์วิช"],["โอนิกิริทูน่ามาโย","ไม่ใช้เตา","ข้าวญี่ปุ่น,ทูน่ากระป๋อง,มายองเนส,สาหร่ายโนริ","คลุกทูน่ากับมายองเนส;ห่อไส้ด้วยข้าวอุ่นแล้วปั้นสามเหลี่ยม;ห่อสาหร่าย กินภายในวันหรือแช่เย็น","อาหารต่างประเทศ"],["ทามาโกะยากิ","กระทะ","ไข่ไก่,ซีอิ๊วขาว,ต้นหอม","ตีไข่กับซีอิ๊วและน้ำตาลเล็กน้อย;เทบาง ๆ แล้วม้วนทีละชั้น;หั่นเป็นชิ้นเมื่อสุกทั่ว","อาหารต่างประเทศ"],["โอยาโกะด้ง","กระทะ","สะโพกไก่,ไข่ไก่,หอมใหญ่,ข้าวญี่ปุ่น","ต้มหอมใหญ่ในซีอิ๊วผสมน้ำ;ใส่ไก่จนสุก;เทไข่ ปิดฝาจนไข่สุก ราดข้าว","อาหารต่างประเทศ"],["ทงคัตสึ","กระทะ","หมูสันใน,เกล็ดขนมปัง,ไข่ไก่,กะหล่ำปลี","ทุบหมูให้บาง โรยเกลือ;ชุบไข่และเกล็ดขนมปัง;ทอดไฟกลางจนสุก เสิร์ฟกับกะหล่ำซอย","อาหารต่างประเทศ"],["ซุปมิโซะเต้าหู้","หม้อ","มิโซะ,เต้าหู้ไข่,สาหร่าย,ต้นหอม","ต้มน้ำใส่สาหร่ายและเต้าหู้;หรี่ไฟ ละลายมิโซะ;โรยต้นหอม อย่าต้มเดือดแรง","อาหารต่างประเทศ"],["ไข่ม้วนเกาหลี","กระทะ","ไข่ไก่,แครอท,ต้นหอม,สาหร่ายโนริ","ตีไข่กับผักซอย;เทลงกระทะ วางสาหร่าย;ม้วนจนสุกแล้วหั่น","อาหารต่างประเทศ"],["คิมบับ","หม้อหุงข้าว","ข้าวญี่ปุ่น,สาหร่ายโนริ,แครอท,ไข่ไก่,แฮม","คลุกข้าวสุกกับน้ำมันงาและเกลือ;วางไส้ที่ปรุงสุกแล้วบนสาหร่าย;ม้วนแน่นแล้วหั่น","อาหารต่างประเทศ"],["ต๊อกบกกี","หม้อ","แป้งต๊อก,โคชูจัง,กะหล่ำปลี,ต้นหอม","ละลายโคชูจังกับน้ำและน้ำตาล;ใส่แป้งต๊อกและผัก;เคี่ยวจนซอสข้น","อาหารต่างประเทศ"],["บิบิมบับ","กระทะ","ข้าวสวย,ผักโขม,แครอท,หมูสับ,ไข่ไก่,โคชูจัง","ลวกผักและผัดแครอท;ผัดหมูจนสุกและทอดไข่;จัดบนข้าว คลุกกับโคชูจัง","อาหารต่างประเทศ"],["ซุปกิมจิ","หม้อ","กิมจิ,หมูสามชั้น,เต้าหู้แข็ง,ต้นหอม","ผัดหมูกับกิมจิ;เติมน้ำต้ม 10 นาที;ใส่เต้าหู้และต้นหอม","อาหารต่างประเทศ"],["คาโบนาร่า","กระทะ","สปาเกตตี,เบคอน,ไข่ไก่,พาเมซานชีส","ต้มเส้นและจี่เบคอน;ปิดไฟ ใส่เส้น ไข่ผสมชีส คนเร็ว ๆ;เปิดไฟอ่อนคนต่อจนซอสข้นและร้อนทั่ว","อาหารต่างประเทศ"],["เพนเน่ซอสมะเขือเทศ","หม้อ","เส้นเพนเน่,ซอสพาสต้า,หอมใหญ่,โหระพา","ต้มเส้นแล้วสะเด็ด;ผัดหอมใหญ่ใส่ซอส;คลุกเส้น โรยโหระพา","อาหารต่างประเทศ"],["ออมเล็ตผักโขมชีส","กระทะ","ไข่ไก่,ผักโขม,ชีส,เนย","ผัดผักโขมจนสลด;เทไข่ลงบนเนย;ใส่ผักและชีส พับครึ่งจนสุก","อาหารต่างประเทศ"],["ไก่อบสมุนไพรฝรั่ง","กระทะ","สะโพกไก่,มันฝรั่ง,กระเทียม,เลมอน","หมักไก่กับเกลือ สมุนไพร เลมอน;จี่ด้านหนังจนเหลือง;ใส่มันฝรั่ง ปิดฝาไฟอ่อนจนสุก","อาหารต่างประเทศ"],["มาโปโทฟู","กระทะ","เต้าหู้แข็ง,หมูสับ,โทบันจัง,ต้นหอม","ผัดหมูกับโทบันจังจนสุก;เติมน้ำและเต้าหู้;ใส่น้ำแป้งให้ข้น โรยต้นหอม","อาหารต่างประเทศ"],["ข้าวผัดหยางโจว","กระทะ","ข้าวสวย,กุ้ง,แฮม,ไข่ไก่,ถั่วลันเตา","ผัดกุ้งจนสุก;ใส่ไข่ ข้าว แฮม ถั่ว;ปรุงซีอิ๊ว ผัดให้ร้อนทั่ว","อาหารต่างประเทศ"],["เกี๊ยวน้ำหมู","หม้อ","แผ่นเกี๊ยว,หมูสับ,ผักกาดขาว,ต้นหอม","ห่อหมูปรุงรสในแผ่นเกี๊ยว;ต้มจนลอยและหมูสุก;ใส่น้ำซุปและผัก","อาหารต่างประเทศ"],["ชิลลี่หมูถั่วแดง","หม้อ","หมูสับ,ถั่วแดงกระป๋อง,ซอสมะเขือเทศ,พริกป่นเม็กซิกัน","ผัดหมูจนสุก;ใส่ถั่ว ซอส พริกป่น และน้ำ;เคี่ยว 15 นาที","อาหารต่างประเทศ"],["เคซาดิญ่าไก่ชีส","กระทะ","แผ่นแป้งตอร์ตียา,อกไก่ต้มสำเร็จ,ชีส,พริกหยวก","วางไส้ครึ่งแผ่นแล้วพับ;จี่ไฟอ่อนสองด้าน;ตัดเป็นชิ้นเมื่อชีสละลาย","อาหารต่างประเทศ"],["เปาะเปี๊ยะสดเวียดนาม","ไม่ใช้เตา","แผ่นใบเมี่ยง,กุ้งต้มสุก,เส้นหมี่,ผักสลัด,สะระแหน่","แช่เส้นด้วยน้ำร้อนจนนุ่ม;ชุบแผ่นเมี่ยง เรียงไส้;ม้วนแน่น ห่อกันแห้ง แช่เย็น","อาหารต่างประเทศ"],["บุ๋นหมูย่าง","กระทะ","เส้นหมี่,หมูสันคอ,ผักสลัด,สะระแหน่","ลวกเส้นแล้วพักให้สะเด็ด;ย่างหมูหมักจนสุก;จัดกับผัก แยกน้ำจิ้ม","อาหารต่างประเทศ"],["แกงกะหรี่ไก่อินเดีย","หม้อ","น่องไก่,ผงกะหรี่,หอมใหญ่,มะเขือเทศ,โยเกิร์ต","ผัดหอมใหญ่กับผงกะหรี่;ใส่ไก่ มะเขือเทศ น้ำ เคี่ยวจนสุก;หรี่ไฟ ใส่โยเกิร์ต","อาหารต่างประเทศ"],["นานพิซซ่า","กระทะ","แป้งนาน,ซอสพาสต้า,ชีส,แฮม","ทาซอสบนนาน;โรยชีสและแฮม;ปิดฝาจี่ไฟอ่อนจนชีสละลาย","อาหารต่างประเทศ"]];
+const P={"อกไก่":["100 ก.",10],"ใบกะเพรา":["1 กำเล็ก",3],"กระเทียม":["3 กลีบ",2],"พริก":["5 เม็ด",2],"ไข่ไก่":["1 ฟอง",5],"หมูสับ":["80 ก.",13],"ขิง":["10 ก.",2],"เห็ดหูหนู":["30 ก.",5],"หอมใหญ่":["ครึ่งหัว",4],"หมูสไลซ์":["80 ก.",15],"บรอกโคลี":["70 ก.",10],"แครอท":["ครึ่งหัว",3],"พริกแกง":["30 ก.",6],"ถั่วฝักยาว":["50 ก.",4],"ใบมะกรูด":["3 ใบ",1],"หมูสันใน":["80 ก.",14],"สับปะรด":["80 ก.",7],"แตงกวา":["1 ลูก",4],"มะเขือเทศ":["1 ลูก",5],"เม็ดมะม่วง":["20 ก.",12],"พริกแห้ง":["3 เม็ด",1],"กุ้ง":["5 ตัว",28],"หมูสามชั้น":["80 ก.",16],"กิมจิ":["60 ก.",15],"เต้าหู้แข็ง":["1 ก้อน",8],"ถั่วงอก":["80 ก.",4],"กุยช่าย":["30 ก.",4],"ฟักทอง":["100 ก.",5],"กะหล่ำปลี":["100 ก.",4],"พริกหยวก":["1 เม็ด",8],"พริกไทยดำ":["1 ช้อนชา",2],"สะโพกไก่":["120 ก.",13],"โคชูจัง":["1 ช้อนโต๊ะ",7],"งาขาว":["1 ช้อนชา",2],"วุ้นเส้น":["40 ก.",7],"ผักกาดขาว":["80 ก.",5],"เส้นใหญ่":["150 ก.",8],"คะน้า":["60 ก.",5],"บะหมี่กึ่งสำเร็จรูป":["1 ซอง",7],"สปาเกตตี":["80 ก.",12],"ทูน่ากระป๋อง":["ครึ่งกระป๋อง",20],"หมูสันคอ":["100 ก.",19],"ปีกไก่":["3 ชิ้น",20],"น้ำปลา":["1 ช้อนโต๊ะ",1],"แป้งทอดกรอบ":["30 ก.",4],"พริกไทย":["1 หยิบมือ",1],"ผักสลัด":["70 ก.",12],"นมข้นจืด":["2 ช้อนโต๊ะ",3],"แซลมอน":["100 ก.",75],"เกลือ":["1 หยิบมือ",1],"เลมอน":["1 ซีก",8],"ปลาทู":["1 ตัว",20],"น้ำพริก":["2 ช้อนโต๊ะ",8],"ผักลวก":["80 ก.",8],"ต้นหอม":["1 ต้น",2],"ซอสเทอริยากิ":["2 ช้อนโต๊ะ",8],"หอมแดง":["3 หัว",3],"น้ำมะขาม":["2 ช้อนโต๊ะ",3],"น้ำตาลปึก":["1 ช้อนโต๊ะ",2],"เต้าหู้ไข่":["1 หลอด",9],"เห็ดหอม":["3 ดอก",8],"ข้าวสวย":["1 จาน",7],"แฮม":["2 แผ่น",10],"น้ำพริกเผา":["1 ช้อนโต๊ะ",4],"กะปิ":["1 ช้อนชา",2],"เห็ดออรินจิ":["80 ก.",10],"เห็ดฟาง":["60 ก.",8],"ตะไคร้":["1 ต้น",2],"มะนาว":["1 ลูก",5],"กะทิ":["150 มล.",12],"ข่า":["3 แว่น",2],"พริกแกงเขียวหวาน":["30 ก.",7],"มะเขือ":["3 ลูก",5],"พริกแกงพะแนง":["30 ก.",7],"คื่นช่าย":["1 ต้น",3],"ผงพะโล้":["1 ช้อนชา",3],"ซีอิ๊วดำ":["1 ช้อนชา",1],"มันฝรั่ง":["1 หัว",9],"ก้อนแกงกะหรี่":["1 ก้อน",16],"ตำลึง":["60 ก.",5],"กระเทียมเจียว":["1 ช้อนโต๊ะ",3],"พริกแกงส้ม":["30 ก.",6],"ผักรวม":["100 ก.",10],"น่องไก่":["2 ชิ้น",18],"พริกแกงมัสมั่น":["30 ก.",8],"ปลาดอรี่":["100 ก.",18],"ซีอิ๊วขาว":["1 ช้อนโต๊ะ",1],"ข้าวโพดอ่อน":["50 ก.",6],"ข้าวโอ๊ต":["40 ก.",7],"มักกะโรนี":["70 ก.",9],"นมสด":["100 มล.",6],"ชีส":["1 แผ่น",9],"ไข่ต้ม":["1 ฟอง",7],"เห็ดรวม":["100 ก.",15],"ข้าวคั่ว":["1 ช้อนโต๊ะ",2],"ซอสหอยนางรม":["1 ช้อนโต๊ะ",2],"ซุปก้อน":["ครึ่งก้อน",2],"แซลมอนกระป๋อง":["ครึ่งกระป๋อง",35],"ข้าวโพด":["ครึ่งฝัก",8],"กุนเชียง":["1 ท่อน",15],"ข้าวสาร":["1 ถ้วยตวง",6],"ไส้กรอก":["2 ชิ้น",14],"หัวไชเท้า":["100 ก.",5],"ขนมปัง":["2 แผ่น",6],"มายองเนส":["1 ช้อนโต๊ะ",4],"อกไก่ต้มสำเร็จ":["1 ชิ้น",30],"น้ำสลัด":["2 ช้อนโต๊ะ",7],"กุ้งต้มสุก":["5 ตัว",35],"ถั่วลิสง":["1 ช้อนโต๊ะ",3],"แผ่นแป้งตอร์ตียา":["1 แผ่น",12],"โยเกิร์ต":["1 ถ้วย",15],"กล้วย":["1 ลูก",5],"ผลไม้":["80 ก.",15],"กราโนล่า":["30 ก.",15],"เนย":["10 ก.",4],"บวบ":["1 ลูก",8],"ไก่สับ":["80 ก.",10],"รากผักชี":["2 ราก",2],"ปลากระป๋อง":["1 กระป๋องเล็ก",18],"ลูกเกด":["1 ช้อนโต๊ะ",4],"ซอสมะเขือเทศ":["2 ช้อนโต๊ะ",3],"เส้นยากิโซบะ":["1 ก้อน",18],"ผักกาดเขียว":["80 ก.",5],"ใบแมงลัก":["1 กำเล็ก",3],"เห็ดเข็มทอง":["ครึ่งแพ็ก",7],"เผือก":["80 ก.",6],"ถั่วลันเตา":["40 ก.",8],"โซบะต้มสำเร็จ":["1 ห่อ",25],"ซอสโซบะ":["2 ช้อนโต๊ะ",8],"สาหร่าย":["1 แผ่น",3],"สาหร่ายโนริ":["1 แผ่น",6],"ข้าวญี่ปุ่น":["1 ถ้วย",10],"มิโซะ":["1 ช้อนโต๊ะ",7],"เกล็ดขนมปัง":["30 ก.",6],"แป้งต๊อก":["120 ก.",20],"น้ำมันงา":["1 ช้อนชา",2],"ผักโขม":["60 ก.",7],"เบคอน":["2 แผ่น",18],"พาเมซานชีส":["10 ก.",10],"โหระพา":["1 กำเล็ก",5],"ซอสพาสต้า":["100 ก.",18],"เส้นเพนเน่":["80 ก.",14],"โทบันจัง":["1 ช้อนโต๊ะ",6],"แผ่นเกี๊ยว":["8 แผ่น",8],"พริกป่นเม็กซิกัน":["1 ช้อนชา",4],"ถั่วแดงกระป๋อง":["50 ก.",8],"แผ่นใบเมี่ยง":["4 แผ่น",6],"เส้นหมี่":["60 ก.",6],"สะระแหน่":["1 กำเล็ก",3],"ผงกะหรี่":["1 ช้อนโต๊ะ",4],"แป้งนาน":["1 แผ่น",20]};
+const cost1=m=>m[2].split(',').reduce((a,g)=>a+P[g][1],3);
+const G=[...new Set(M.map(m=>m[4]))];
+const tabs=[['home','วันนี้','M4 11l8-7 8 7M6 10v10h12V10'],['food','อาหาร','M7 3v18M4 3v5a3 3 0 006 0V3M17 3c-3 2-3 9 0 10v8'],['work','งาน','M4 8h16v11H4zM9 8V5h6v3'],['money','เงิน','M4 6h15v3H4zM4 6v13h16V9M15 14h2'],['style','แฟชั่น','M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 3 0 01-8 0z'],['more','อื่น ๆ','M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z']];
+const pos={};let cur='food';
+function go(id){pos[cur]=scrollY;cur=id;tabs.forEach(t=>{$(t[0]).hidden=t[0]!==id;$('nav-'+t[0]).setAttribute('aria-current',t[0]===id?'page':'false')});scrollTo(0,pos[id]||0);if(id==='home'){home();extraHome()}if(id==='work')calendar();stickers()}
+tabs.forEach(([id,n,d])=>{const b=el('button',{id:'nav-'+id,type:'button',onclick:()=>go(id)});b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}`;$('dock').append(b)});
+function chips(box,list,on){list.forEach(([v,n],i)=>box.append(el('button',{type:'button',className:'chip',textContent:n,ariaPressed:String(!i),onclick:e=>{[...box.children].forEach(c=>c.ariaPressed=String(c===e.target));on(v)}})))}
+chips($('subtabs'),[['plan','ตารางสัปดาห์'],['menu','เมนู'],['budget','งบ'],['safe','วิธีเก็บ']],v=>document.querySelectorAll('[data-s]').forEach(d=>d.hidden=d.dataset.s!==v));
+let filt='';chips($('filters'),[['','ทั้งหมด ('+M.length+')'],['cheap','ไม่เกิน ฿40'],...G.map(x=>[x,x])],v=>{filt=v;menus()});
+const D=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์'];
+function check(key,label){const c=el('input',{type:'checkbox',checked:!!S.chk[key],onchange:()=>{S.chk[key]=c.checked;save()}});return el('label',{className:'chk'},c,el('span',{textContent:label}))}
+function week(){$('week').replaceChildren(...D.map((d,i)=>{const s=el('select',{id:'d'+i},new Option('ซื้อกิน / ยังไม่เลือก',''),...G.map(g=>el('optgroup',{label:g},...M.filter(m=>m[4]===g).map(m=>new Option(m[0],m[0])))));s.value=S.week[i];s.onchange=()=>{S.week[i]=s.value;save();shop()};return el('label',{className:'f'},d,s)}));shop()}
+function shop(){const tot=S.week.reduce((a,w)=>{const m=M.find(x=>x[0]===w);return a+(m?cost1(m):0)},0);$('wtotal').textContent=tot?'วัตถุดิบที่ใช้สัปดาห์นี้รวมเครื่องปรุง ~฿'+tot:'';const n={};S.week.forEach(w=>{const m=M.find(x=>x[0]===w);m&&m[2].split(',').forEach(g=>n[g]=(n[g]||0)+1)});const k=Object.keys(n);$('shop').replaceChildren(...(k.length?k.map(g=>check('shop:'+g,`${g} ${P[g][0]} × ${n[g]} · ~฿${P[g][1]*n[g]}`)):[el('p',{className:'note',textContent:'เลือกเมนูด้านบน แล้วรายการซื้อของจะขึ้นตรงนี้'})]))}
+$('auto').onclick=()=>{S.week=[...M].sort(()=>Math.random()-.5).slice(0,5).map(m=>m[0]);save();week()};
+function menus(){const q=$('q').value.trim();const r=M.filter(m=>(!filt||(filt==='cheap'?cost1(m)<=40:m[4]===filt))&&(m[0]+m[2]).includes(q));
+$('mcount').textContent='พบ '+r.length+' เมนู';$('menus').replaceChildren(...(r.length?r.map(m=>{const s=el('select',{ariaLabel:'เพิ่ม '+m[0]+' ลงวัน'},new Option('+ ใส่ลงตารางวัน…',''),...D.map((d,i)=>new Option(d,i)));const done=el('p',{className:'note'});s.onchange=()=>{if(s.value==='')return;S.week[+s.value]=m[0];save();week();done.textContent='ใส่ในวัน'+D[+s.value]+'แล้ว';s.value=''};
+return el('details',{},el('summary',{textContent:`${m[0]} · ~฿${cost1(m)} · ${m[1]}`}),el('strong',{textContent:'วัตถุดิบ (1 ที่)'}),el('ul',{},...m[2].split(',').map(g=>el('li',{textContent:`${g} ${P[g][0]} · ~฿${P[g][1]}`})),el('li',{textContent:'น้ำมันและเครื่องปรุง · ~฿3'})),el('strong',{textContent:'รวม ~฿'+cost1(m)}),el('br'),el('strong',{textContent:'วิธีทำ'}),el('ol',{},...m[3].split(';').map(x=>el('li',{textContent:x}))),s,done)}):[el('p',{className:'note',textContent:'ไม่พบเมนู ลองคำอื่นหรือเลือก "ทั้งหมด"'})]))}
+$('q').oninput=menus;
+const baht=v=>(v<0?'-':'')+'฿'+Math.abs(Math.round(v)).toLocaleString();
+function calc(){const v=i=>Math.max(0,+$(i).value||0);const days=v('days'),f=Math.min(5,v('box'))/5;const cost=days*(f*v('pbox')+(1-f)*v('pbuy'));$('cost').textContent=baht(cost);$('save').textContent=baht(days*v('pbuy')-cost);
+const inc=v('income'),need=inc*S.p[0]/100,fun=inc*S.p[1]/100,p3=100-S.p[0]-S.p[1],sv=inc*p3/100;
+$('incomer').value=inc;$('daysr').value=days;if(document.activeElement!==$('days2'))$('days2').value=$('days').value;
+$('p1').value=S.p[0];$('p2').value=S.p[1];$('p3').value=p3;$('v1').textContent=S.p[0]+'% = '+baht(need);$('v2').textContent=S.p[1]+'% = '+baht(fun);$('v3').textContent=p3+'% = '+baht(sv);
+$('perday').textContent=days?baht(need/days):'-';$('saving').textContent=baht(sv);
+$('lunchline').textContent=`มื้อเที่ยงจากหมวดอาหาร ${baht(cost)}/เดือน เหลือสำหรับเดินทางและมื้ออื่น ${baht(need-cost)}`;
+const ym=today().slice(0,7),mine=S.exp.filter(e=>e.date.startsWith(ym));
+$('bars').replaceChildren(...[['จำเป็น','1',need],['แฟชั่น / ของใช้','2',fun]].map(([n,c,b])=>{const u=mine.filter(e=>e.cat===c).reduce((a,e)=>a+e.amt,0);return el('div',{},el('div',{textContent:`${n}: ใช้ ${baht(u)} จาก ${baht(b)} ${u>b?'(เกินงบ)':'เหลือ '+baht(b-u)}`}),el('progress',{max:b||1,value:Math.min(u,b||1)}))}));
+const g=v('gamt');$('gout').textContent=!g?'ใส่ราคาแล้วจะคำนวณเวลาออมให้':sv>0?`ออมเดือนละ ${baht(sv)} ใช้ประมาณ ${Math.ceil(g/sv)} เดือน`:'ตอนนี้สัดส่วนเงินออมเป็น 0% ลองปรับสไลเดอร์ก่อน'}
+function exps(){const r=[...S.exp].reverse().slice(0,15);$('exps').replaceChildren(...r.map(e=>el('div',{className:'item'},el('span',{textContent:`${thd(e.date)} · ${e.name} · ${baht(e.amt)}`}),del(S.exp,e,()=>{exps();calc()}))))}
+document.querySelectorAll('[data-k]').forEach(i=>{i.value=S[i.id]??i.dataset.k;i.addEventListener('input',()=>{S[i.id]=i.value;save();calc()})});
+D.forEach((d,i)=>{const t=el('input',{id:'o'+i,value:S['o'+i]||'',placeholder:'เช่น เชิ้ตขาว + สแล็กดำ'});t.oninput=()=>{S['o'+i]=t.value;save()};$('outfits').append(el('label',{className:'f'},d,t))});
+S.p=S.p||[75,20];S.exp=S.exp||[];
+[6000,9500,15000].forEach(n=>$('presets').append(el('button',{type:'button',className:'chip',textContent:'ตัวอย่าง '+baht(n),onclick:()=>{$('income').value=S.income=n;save();calc()}})));
+$('incomer').oninput=()=>{$('income').value=S.income=$('incomer').value;save();calc()};
+['daysr','days2'].forEach(i=>$(i).oninput=()=>{$('days').value=S.days=$(i).value;save();calc()});
+$('p1').oninput=()=>{S.p[0]=+$('p1').value;S.p[1]=Math.min(S.p[1],100-S.p[0]);save();calc()};
+$('p2').oninput=()=>{S.p[1]=+$('p2').value;S.p[0]=Math.min(S.p[0],100-S.p[1]);save();calc()};
+$('eadd').onclick=()=>{const amt=+$('eamt').value;if(!(amt>0)){$('emsg').textContent='ใส่จำนวนเงินก่อนนะ';return}S.exp.push({amt,cat:$('ecat').value,name:$('ename').value.trim()||'ไม่ระบุ',date:today()});save();$('eamt').value=$('ename').value='';$('emsg').textContent='บันทึกแล้ว';exps();calc()};
+S.tasks=S.tasks||[];S.logs=S.logs||[];
+const today=()=>new Date().toLocaleDateString('en-CA');
+const thd=d=>d?d.split('-').reverse().join('/'):'ไม่กำหนด';
+const sub=a=>document.querySelectorAll('[data-w]').forEach(d=>d.hidden=d.dataset.w!==a);
+chips($('wtabs'),[['task','งาน'],['cal','ปฏิทิน'],['hours','ชั่วโมง'],['log','Logbook'],['sum','สรุป'],['msg','ข้อความ'],['team','ทีม'],['word','ศัพท์'],['focus','โฟกัส'],['note','โน้ต']],sub);
+let tf='all';chips($('tfilters'),[['all','ทั้งหมด'],['doing','กำลังทำ'],['done','เสร็จแล้ว']],v=>{tf=v;tasks()});
+function del(list,item,redraw){let armed=false;const b=el('button',{type:'button',className:'chip',textContent:'ลบ',onclick:()=>{if(!armed){armed=true;b.textContent='กดอีกครั้งเพื่อลบ';return}list.splice(list.indexOf(item),1);save();redraw()}});return b}
+function tasks(){queueMicrotask(()=>calendar());const r=S.tasks.filter(t=>tf==='all'||(tf==='done')===t.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+$('tcount').textContent=`แสดง ${r.length} จาก ${S.tasks.length} รายการ`;
+$('tasks').replaceChildren(...(r.length?r.map(t=>{const c=el('input',{type:'checkbox',checked:t.done,onchange:()=>{t.done=c.checked;t.doneAt=c.checked?today():'';if(c.checked)party();save();tasks()}});const card=el('div',{className:'item task'});
+const view=()=>card.replaceChildren(el('label',{className:'chk'},c,el('span',{textContent:t.name})),el('div',{className:'row'},el('span',{className:'tag p'+(t.pri==='ด่วน'?2:t.pri==='สำคัญ'?1:0),textContent:t.pri}),el('span',{className:'tag',textContent:t.cat}),due4(t)),el('p',{className:'note',textContent:`กำหนด: ${thd(t.due)}${t.time?' · '+t.time+' น.':''}`}),el('div',{className:'row'},el('button',{type:'button',className:'chip',textContent:'แก้ไข',onclick:edit}),del(S.tasks,t,tasks)));
+const edit=()=>{const f=(l,n)=>el('label',{className:'f'},l,n),a=el('input',{value:t.name}),k=el('input',{value:t.cat}),pr=el('select',{},...['ปกติ','สำคัญ','ด่วน'].map(x=>new Option(x,x))),d=el('input',{type:'date',value:t.due}),tm=el('input',{type:'time',value:t.time||''});pr.value=t.pri;
+card.replaceChildren(f('ชื่องาน',a),f('หมวด',k),f('ความสำคัญ',pr),f('วันครบกำหนด',d),f('เวลา',tm),el('div',{className:'row'},el('button',{type:'button',className:'chip',textContent:'บันทึก',onclick:()=>{if(!a.value.trim())return;Object.assign(t,{name:a.value.trim(),cat:k.value.trim()||'ทั่วไป',pri:pr.value,due:d.value,time:tm.value});save();tasks()}}),el('button',{type:'button',className:'chip',textContent:'ยกเลิก',onclick:view})))};
+view();return card}):[el('p',{className:'note',textContent:'ยังไม่มีงานในมุมมองนี้ เพิ่มงานด้านบนได้เลย'})]))}
+$('tadd').onclick=()=>{const name=$('tname').value.trim();if(!name){$('tmsg').textContent='พิมพ์ชื่องานก่อนนะ';return}S.tasks.push({name,cat:$('tcat').value,pri:$('tpri').value,due:$('tdue').value,time:$('ttime').value,done:false});save();$('tname').value='';$('tmsg').textContent='เพิ่มงานแล้ว';tasks()};
+$('tsample').onclick=()=>{['ถาม Dress code เวลาเข้าออกงาน และกฎการลา','เตรียมสมุดหรือไฟล์จดงานประจำวัน','ทวนบรีฟและเดดไลน์ก่อนลงมือ','อัปเดตความคืบหน้าให้พี่เลี้ยงเป็นระยะ'].forEach((name,i)=>{if(!S.tasks.some(t=>t.name===name))S.tasks.push({name,cat:'งานประจำวัน',pri:'ปกติ',due:'',done:!!S.chk['w'+i]})});save();tasks()};
+function logs(){$('logs').replaceChildren(...(S.logs.length?[...S.logs].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>el('div',{className:'item'},el('strong',{textContent:`${thd(l.date)} · ${l.mood}`}),el('p',{textContent:l.done}),el('p',{className:'note',textContent:l.fix?'ปรับปรุง: '+l.fix:''}),del(S.logs,l,logs))):[el('p',{className:'note',textContent:'ยังไม่มีบันทึก จดสิ่งที่ได้เรียนรู้วันนี้ไว้ทำรายงานส่งอาจารย์'})]))}
+let picked=false;$('ldate').value=today();$('ldate').onchange=()=>picked=true;
+$('ladd').onclick=()=>{const done=$('ldone').value.trim();if(!done){$('lmsg').textContent='พิมพ์สิ่งที่ทำวันนี้ก่อนนะ';return}S.logs.push({date:picked&&$('ldate').value||today(),mood:$('lmood').value,done,fix:$('lfix').value.trim()});save();$('ldone').value=$('lfix').value='';picked=false;$('ldate').value=today();$('lmsg').textContent='บันทึกแล้ว';logs()};
+async function copy(text,box,btn){try{await navigator.clipboard.writeText(text);btn.textContent='คัดลอกแล้ว'}catch(e){box.hidden=false;box.focus();box.select();btn.textContent='กดค้างที่ข้อความเพื่อคัดลอก'}}
+const dl=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null);
+$('lcsv').onclick=async()=>{const b=$('lcsv');if(!S.logs.length){b.textContent='ยังไม่มีบันทึกให้ส่งออก';return}
+const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv=[['วันที่','พลังใจ','งานที่ทำ','สิ่งที่อยากปรับปรุง'],...S.logs.map(l=>[l.date,l.mood,l.done,l.fix])].map(r=>r.map(q).join(',')).join('\r\n');
+try{const d=await dl;if(d){await d.save({filename:'logbook.csv',data:'\ufeff'+csv});b.textContent='ส่งออก Logbook (.csv)';return}}catch(e){}
+$('csvbox').value=csv;copy(csv,$('csvbox'),b)};
+[['ขอความชัดเจน / ถามงานพี่เลี้ยง','สวัสดีค่ะ/ครับ พี่[ชื่อพี่เลี้ยง] สำหรับงาน[ชื่องาน]ที่ได้รับมอบหมาย ขอทวนความเข้าใจเพื่อให้ทำได้ตรงตามที่พี่ต้องการนะคะ/ครับ\n1) รูปแบบไฟล์ส่งงานคือ [PDF / Figma / Sheet]\n2) กำหนดส่งภายใน [วัน/เวลา]\nหากมีจุดที่ควรเน้นเป็นพิเศษ รบกวนแนะนำเพิ่มเติมได้เลยค่ะ/ครับ ขอบคุณค่ะ/ครับ'],
+['อัปเดตความคืบหน้าช่วงเย็น','สวัสดีค่ะ/ครับ พี่[ชื่อพี่เลี้ยง] ขอสรุปความคืบหน้างานวันนี้ค่ะ/ครับ\n- เสร็จแล้ว: [งานที่เสร็จ]\n- กำลังทำ: [งานที่ค้าง ประมาณ X%]\n- ติดปัญหา: [จุดที่ติด และสิ่งที่ลองแก้แล้ว]\nพรุ่งนี้จะทำต่อในส่วน [งานถัดไป] ค่ะ/ครับ'],
+['ขอลา / แจ้งเข้าสาย','สวัสดีค่ะ/ครับ พี่[ชื่อพี่เลี้ยง] ขออนุญาต[ลา / เข้าสาย]ในวันที่ [วันที่] เนื่องจาก[เหตุผล] ค่ะ/ครับ\nงาน[ชื่องาน]จะ[แผนจัดการงาน] ขอบคุณค่ะ/ครับ'],
+['แจ้งข้อผิดพลาดในงาน','สวัสดีค่ะ/ครับ พี่[ชื่อพี่เลี้ยง] ขอแจ้งว่างาน[ชื่องาน]มีข้อผิดพลาดตรง [จุดที่ผิด] ค่ะ/ครับ\nแนวทางแก้คือ [วิธีแก้] คาดว่าเสร็จภายใน [เวลา] ขอโทษด้วยนะคะ/ครับ']].forEach(([h,t])=>{const box=el('textarea',{value:t,rows:8,ariaLabel:h});const b=el('button',{type:'button',className:'chip',textContent:'คัดลอกข้อความ',onclick:()=>copy(box.value,box,b)});box.oninput=()=>b.textContent='คัดลอกข้อความ';$('tpls').append(el('div',{className:'card'},el('h3',{textContent:h}),box,b))});
+logs();
+const sw={'ขาว':'#ffffff','ชมพู':'#f2bfcd','เขียวอ่อน':'#d5e5d3','กรมท่า':'#3b5874','เทาเข้ม':'#454850','ดำ':'#232326','เบจ':'#b9a48e','น้ำตาล':'#7a5949','ทอง':'#d9ac43','เงิน':'#c3c8cf'};
+const TOPS=['เชิ้ต','สเวตเตอร์ถักทับเชิ้ต','เสื้อยืดคอกลม','เสื้อแขนสามส่วน','เบลเซอร์ทับเสื้อยืด'],BOTS=['สแล็กทรงหลวม','กางเกงขากว้าง','กระโปรงมิดิทรงเอ'],SHOES=['รองเท้าผ้าใบ','โลฟเฟอร์','คัตชู','ส้นเตี้ย','บูทสั้น'],BAGS=['ไม่ถือกระเป๋า','กระเป๋าโท้ท','กระเป๋าสะพายข้าง','กระเป๋าถือใบเล็ก'],JEW=['ต่างหู','สร้อยคอ','นาฬิกา','กิ๊บติดผม'];
+const PARTS={top:'ท่อนบน',bot:'ท่อนล่าง',shoe:'รองเท้า',bag:'กระเป๋า',jew:'เครื่องประดับ'};
+function doll(o,w){const O='stroke="#4a2b32" stroke-width="2" stroke-linejoin="round"',c=o.c,t=o.t,b=o.b;
+const legs=(b===2?`<path d="M50 112v44M70 112v44" stroke="#f1d0bd" stroke-width="7"/><path d="M45 80h30l13 50H32z" fill="${c.bot}" ${O}/>`:b===1?`<path d="M45 80h30l11 76H65l-5-52-5 52H34z" fill="${c.bot}" ${O}/>`:`<path d="M45 80h30l3 76H65l-5-54-5 54H42z" fill="${c.bot}" ${O}/>`);
+const arm=t===2?22:t===3?34:44;
+let top=`<path d="M47 36L35 41 28 ${41+arm}l9 3 9-27q4 18-2 37h32q-6-19-2-37l9 27 9-3-7-40-12-5z" fill="${c.top}" ${O}/>`;
+if(t===4)top+=`<path d="M51 36h18l-9 27z" fill="#fff" ${O}/>`;else if(t<2)top+=`<path d="M51 36l9 7 9-7" fill="#fff" ${O}/>`;
+const s=o.s,shoe=s===4?`<path d="M42 145h13v17H38q0-6 4-7zM65 145h13v10q4 1 4 7H65z" fill="${c.shoe}" ${O}/>`:`<path d="M39 ${s===0?153:156}h17v${s===0?9:6}H39zM64 ${s===0?153:156}h17v${s===0?9:6}H64z" fill="${c.shoe}" ${O}/>`+(s===3?`<path d="M54 162v4M66 162v4" ${O}/>`:'');
+const bag=[``,`<path d="M88 80q0-16 8-16t8 16" fill="none" ${O}/><path d="M83 80h26l-3 28H86z" fill="${c.bag}" ${O}/>`,`<path d="M50 38L90 90" fill="none" stroke="${c.bag}" stroke-width="3"/><path d="M78 88h24v18H78z" fill="${c.bag}" ${O}/>`,`<path d="M25 89q8-14 16 0" fill="none" ${O}/><path d="M21 89h24v17H21z" fill="${c.bag}" ${O}/>`][o.g];
+const j=c.jew,J=o.j;const jew=(J[0]?`<circle cx="46" cy="23" r="3" fill="${j}" ${O}/><circle cx="74" cy="23" r="3" fill="${j}" ${O}/>`:'')+(J[1]?`<path d="M52 38q8 14 16 0" fill="none" stroke="${j}" stroke-width="2.5"/><circle cx="60" cy="46" r="2.5" fill="${j}"/>`:'')+(J[2]?`<path d="M80 ${Math.min(41+arm,80)}h10v6H80z" fill="${j}" ${O}/>`:'')+(J[3]?`<path d="M67 6l10 6-3 4-10-6z" fill="${j}" ${O}/>`:'');
+return `<svg viewBox="0 0 120 170" width="${w}" role="img" aria-label="ตัวอย่างชุด"><path d="M43 44Q36 4 60 3t17 41z" fill="#4a302b"/><path d="M55 27h10v10H55z" fill="#f1d0bd"/><circle cx="60" cy="18" r="13" fill="#f1d0bd" ${O}/><path d="M47 17q1-14 13-14t13 14q-10-1-16-8-3 6-10 8z" fill="#4a302b"/>${legs}${shoe}${top}${jew}${bag}</svg>`}
+// name, tags, price, top, topColor, bottom, bottomColor, shoe, tips, bag, bagColor, jewelry
+const L=[
+['Cozy Pink & White Sweater',['Cozy ชมพู-ขาว','Midsize & Plus Size'],'550–890',1,'ชมพู',0,'เทาเข้ม',1,['สเวตเตอร์ถักพาสเทลทับคอปกขาว ดูสุภาพแต่ไม่ทางการเกินไป','เลือกเนื้อถักไม่แนบตัว ขยับสบาย','เติมต่างหูมุกเล็ก ๆ'],1,'เบจ',[1,0,0,1]],
+['Baggy Black Slacks Classic',['Business Casual'],'490–790',0,'ขาว',0,'ดำ',1,['สแล็กดำทรงหลวมเข้าได้กับเสื้อเกือบทุกแบบ','เก็บชายเสื้อด้านหน้าแบบ French tuck','ใช้วันสัมภาษณ์ได้ด้วย'],1,'ดำ',[0,1,1,0]],
+['Soft Sleeve & Midi Flow',['Midsize & Plus Size'],'590–950',3,'เขียวอ่อน',2,'ดำ',2,['แขนสามส่วนทรงปล่อย ไม่อึดอัดช่วงต้นแขน','กระโปรงทรงเอยาวคลุมเข่า เดินคล่อง','ผ้าระบายอากาศดีเหมาะกับวันเดินทางไกล'],2,'น้ำตาล',[1,1,0,0]],
+['Minimal Blazer Layer',['Minimal & Smart Casual','Business Casual'],'690–1,190',4,'กรมท่า',0,'เบจ',3,['เบลเซอร์ตัวเดียวช่วยให้ดูเรียบร้อยขึ้นทันที','เหมาะกับวันประชุมและห้องแอร์เย็น','ใช้โทนกลางจะสลับใส่ซ้ำได้ง่าย'],1,'น้ำตาล',[1,0,1,0]],
+['Thrifted Smart Mix & Match',['งบประหยัด / มือสอง'],'280–450',4,'น้ำตาล',1,'ดำ',0,['หาเสื้อคลุมหรือเชิ้ตมือสองเนื้อดี','ลงทุนกับกางเกงดำดี ๆ 1–2 ตัว','ซักรีดและตัดด้ายส่วนเกินก่อนใส่'],2,'ดำ',[0,1,0,0]],
+['Sweet Office Pink',['Cozy ชมพู-ขาว','งบประหยัด / มือสอง'],'390–650',0,'ชมพู',2,'ขาว',2,['เชิ้ตชมพูกับกระโปรงขาว หวานแบบสุภาพ','เช็กความหนาผ้าสีขาวก่อนซื้อ','ถ้าที่ทำงานเคร่ง เปลี่ยนเป็นกระโปรงสีเข้ม'],3,'ชมพู',[1,1,0,1]]];
+const look=l=>({t:l[3],b:l[5],s:l[7],g:l[9],j:[...l[11]],c:{top:sw[l[4]],bot:sw[l[6]],shoe:sw[l[7]===0?'ขาว':'น้ำตาล'],bag:sw[l[10]],jew:sw['ทอง']}});
+let o=S.mix||look(L[0]),part='top';
+const fill=(id,a)=>$(id).append(...a.map((n,i)=>new Option(n,i)));fill('mtop',TOPS);fill('mbot',BOTS);fill('mshoe',SHOES);fill('mbag',BAGS);
+$('mday').append(new Option('เลือกวัน…',''),...D.map((d,i)=>new Option(d,i)));
+const jbox=JEW.map((n,i)=>{const x=el('input',{type:'checkbox',onchange:()=>{o.j[i]=x.checked?1:0;mix()}});$('jew').append(el('label',{className:'chk'},x,el('span',{textContent:n})));return x});
+const hsv=(h,s,v)=>'#'+[5,3,1].map(n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')}).join('');
+function toHsv(x){const [r,g,b]=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255),v=Math.max(r,g,b),d=v-Math.min(r,g,b);const h=!d?0:v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4;return[h*60,v?d/v:0,v]}
+let H=0,Sa=0;
+function knob(){const a=H*Math.PI/180;$('knob').style.left=50+50*Sa*Math.sin(a)+'%';$('knob').style.top=50-50*Sa*Math.cos(a)+'%';$('knob').style.background=o.c[part];$('wheel').style.filter='none'}
+function sync(){const [h,s,v]=toHsv(o.c[part]);H=h;Sa=s;$('val').value=Math.max(10,Math.round(v*100));knob()}
+function mix(){$('mtop').value=o.t;$('mbot').value=o.b;$('mshoe').value=o.s;$('mbag').value=o.g;jbox.forEach((x,i)=>x.checked=!!o.j[i]);$('doll').innerHTML=doll(o,120);S.mix=o;save();knob()}
+[['mtop','t'],['mbot','b'],['mshoe','s'],['mbag','g']].forEach(([i,k])=>$(i).onchange=()=>{o[k]=+$(i).value;mix()});
+chips($('parts'),Object.entries(PARTS),v=>{part=v;sync()});
+function pickAt(e){const r=$('wheel').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;H=(Math.atan2(x,-y)*180/Math.PI+360)%360;Sa=Math.min(1,Math.hypot(x,y));o.c[part]=hsv(H,Sa,$('val').value/100);mix()}
+$('wheel').onpointerdown=e=>{$('wheel').setPointerCapture(e.pointerId);pickAt(e)};$('wheel').onpointermove=e=>{if($('wheel').hasPointerCapture(e.pointerId))pickAt(e)};
+$('val').oninput=()=>{o.c[part]=hsv(H,Sa,$('val').value/100);mix()};
+Object.entries(sw).forEach(([n,c])=>{const b=el('button',{type:'button',className:'dot',title:n,ariaLabel:n,onclick:()=>{o.c[part]=c;sync();mix()}});b.style.background=c;$('dots').append(b)});
+$('mday').onchange=()=>{const v=$('mday').value;if(v==='')return;const j=JEW.filter((_,i)=>o.j[i]);const t=[TOPS[o.t],BOTS[o.b],SHOES[o.s],o.g?BAGS[o.g]:'',...j].filter(Boolean).join(' + ');S['o'+v]=t;$('o'+v).value=t;save();$('mmsg').textContent='บันทึกชุดวัน'+D[v]+'แล้ว';$('mday').value=''};
+const ftab=v=>document.querySelectorAll('[data-f]').forEach(d=>d.hidden=d.dataset.f!==v);
+chips($('stabs'),[['looks','ลุคแนะนำ'],['mix','ห้องลองชุด'],['shop','ร้านออนไลน์'],['week','สัปดาห์นี้']],ftab);
+function looks(f){$('looks').replaceChildren(...L.filter(l=>!f||l[1].includes(f)).map(l=>{const pic=el('div',{className:'look'});pic.innerHTML=doll(look(l),110);pic.append(el('strong',{textContent:'~฿'+l[2]}));
+return el('div',{className:'card'},pic,el('h3',{textContent:l[0]}),el('div',{className:'row'},...l[1].map(t=>el('span',{className:'tag',textContent:t}))),el('ul',{},...l[8].map(t=>el('li',{textContent:t}))),el('button',{type:'button',className:'btn',textContent:'ลองจับคู่สไตล์นี้',onclick:()=>{o=look(l);sync();mix();$('stabs').children[1].click();scrollTo(0,0)}}))}))}
+chips($('lfilters'),[['','ทั้งหมด (6 ลุค)'],...['Business Casual','Cozy ชมพู-ขาว','Midsize & Plus Size','Minimal & Smart Casual','งบประหยัด / มือสอง'].map(x=>[x,x])],looks);
+S.bag=S.bag||['บัตรประชาชน / บัตรพนักงาน','โทรศัพท์ สายชาร์จ แบตสำรอง','สมุดและปากกา','กระบอกน้ำ','ร่ม','ยาประจำตัว (ถ้ามี)','กล่องข้าว'];S.extra=S.extra||[];S.shops=S.shops||[];
+function editList(box,list,prefix,label){const draw=()=>{const input=el('input',{placeholder:label,ariaLabel:label});const add=()=>{const v=input.value.trim();if(!v||list.includes(v))return;list.push(v);save();draw()};input.onkeydown=e=>{if(e.key==='Enter')add()};
+box.replaceChildren(...list.map((name,i)=>{const row=el('div',{className:'line'});const ed=el('button',{type:'button',className:'mini',textContent:'✏️',ariaLabel:'แก้ไข '+name,onclick:()=>{const f=el('input',{value:name,ariaLabel:'แก้ไขรายการ'});row.replaceChildren(f,el('button',{type:'button',className:'chip',textContent:'บันทึก',onclick:()=>{const v=f.value.trim();if(v&&!list.includes(v)){delete S.chk[prefix+name];list[i]=v;save()}draw()}}));f.focus()}});
+row.append(check(prefix+name,name),ed,el('button',{type:'button',className:'mini',textContent:'✕',ariaLabel:'ลบ '+name,onclick:()=>{list.splice(i,1);delete S.chk[prefix+name];save();draw()}}));return row}),el('div',{className:'line'},input,el('button',{type:'button',className:'chip',textContent:'+ เพิ่ม',onclick:add})))};draw();return draw}
+const bag=editList($('bag'),S.bag,'bag:','เพิ่มของในกระเป๋า');editList($('extra'),S.extra,'ex:','เช่น นม ผลไม้');
+$('bagreset').onclick=()=>{S.bag.forEach(t=>delete S.chk['bag:'+t]);save();bag()};
+looks('');sync();mix();
+S.hours=S.hours||[];S.team=S.team||[];
+const hrs=h=>{const m=t=>+t.slice(0,2)*60+ +t.slice(3);return Math.max(0,m(h.out)-m(h.in)-h.brk)/60};
+function hours(){const sum=S.hours.reduce((a,h)=>a+hrs(h),0),g=+$('hgoal').value||1;$('hsum').textContent=`${+sum.toFixed(1)} / ${g} ชม.`;$('hbar').max=g;$('hbar').value=Math.min(sum,g);
+$('hours').replaceChildren(...[...S.hours].sort((a,b)=>b.date.localeCompare(a.date)).map(h=>el('div',{className:'item'},el('span',{textContent:`${thd(h.date)} · ${h.in}–${h.out} · ${+hrs(h).toFixed(1)} ชม.`}),del(S.hours,h,hours))))}
+$('hdate').value=today();$('hgoal').addEventListener('input',hours);
+$('hadd').onclick=()=>{const h={date:$('hdate').value,in:$('hin').value,out:$('hout').value,brk:+$('hbrk').value||0};if(!h.date||!h.in||!h.out||h.out<=h.in){$('hmsg').textContent='เช็กวันที่และเวลา เวลาออกต้องหลังเวลาเข้า';return}S.hours=S.hours.filter(x=>x.date!==h.date);S.hours.push(h);save();$('hmsg').textContent='บันทึกแล้ว (วันเดียวกันจะแทนที่ของเดิม)';hours()};
+$('smake').onclick=()=>{const d=new Date();d.setDate(d.getDate()-6);const from=d.toLocaleDateString('en-CA'),now=today(),inw=x=>x&&x>=from&&x<=now;
+const a=S.logs.filter(l=>inw(l.date)).sort((x,y)=>x.date.localeCompare(y.date)).map(l=>`- ${thd(l.date)}: ${l.done}`),b=S.tasks.filter(t=>t.done&&inw(t.doneAt)).map(t=>'- '+t.name);
+$('sbox').value=`สรุปงาน ${thd(from)} – ${thd(now)}\n\nสิ่งที่ทำและได้เรียนรู้\n${a.join('\n')||'- (ยังไม่มีบันทึก)'}\n\nงานที่เสร็จ\n${b.join('\n')||'- (ยังไม่มี)'}\n\nแผนสัปดาห์หน้า\n- `};
+$('scopy').onclick=()=>copy($('sbox').value,$('sbox'),$('scopy'));
+function team(){$('team').replaceChildren(...S.team.map(m=>el('div',{className:'item'},el('strong',{textContent:m.n}),el('span',{textContent:m.r}),del(S.team,m,team))))}
+$('padd').onclick=()=>{const n=$('pn').value.trim();if(!n)return;S.team.push({n,r:$('pr').value.trim()});save();$('pn').value=$('pr').value='';team()};
+const W=[['Brief','รายละเอียดงานที่มอบหมาย'],['Deadline','กำหนดส่ง'],['ASAP','โดยเร็วที่สุด ควรถามว่าต้องการภายในกี่โมง'],['EOD','ภายในสิ้นวันทำงาน'],['FYI','แจ้งให้ทราบ มักไม่ต้องทำอะไรต่อ'],['Follow up','ติดตามเรื่องเดิม'],['KPI','ตัวชี้วัดผลงาน'],['Feedback','ความคิดเห็นเพื่อปรับปรุงงาน'],['Draft','ฉบับร่าง'],['Revise','แก้ไขปรับปรุง'],['Approve','อนุมัติ'],['CC','สำเนาอีเมลถึงคนที่ควรรับรู้'],['WFH','ทำงานจากบ้าน'],['OT','ทำงานล่วงเวลา'],['Onboarding','ช่วงแนะนำงานคนใหม่'],['Recap','สรุปทวนประเด็น']];
+function words(){const q=$('wq').value.trim().toLowerCase();$('words').replaceChildren(...W.filter(w=>(w[0]+w[1]).toLowerCase().includes(q)).map(w=>el('div',{},el('strong',{textContent:w[0]}),' · '+w[1])))}
+$('wq').oninput=words;
+let timer;const tick=end=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('clock').textContent=`${String(s/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(timer);$('fmsg').textContent='ครบเวลาแล้ว ลุกยืดตัวและดื่มน้ำหน่อยนะ'}};
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{clearInterval(timer);const end=Date.now()+b.dataset.min*60000;$('fmsg').textContent='กำลังจับเวลา';tick(end);timer=setInterval(tick,500,end)});
+$('fstop').onclick=()=>{clearInterval(timer);$('fmsg').textContent='หยุดแล้ว'};
+hours();team();words();exps();
+function party(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<18;i++){const e=el('span',{textContent:['🎀','⭐','🩷','✨'][i%4]});e.style.left=Math.random()*90+'%';e.style.animationDelay=Math.random()*.3+'s';$('pop').append(e);setTimeout(()=>e.remove(),1800)}}
+const MOOD={'สดใส ได้เรียนรู้เยอะ':'🩷','โอเค ไปได้เรื่อย ๆ':'💛','เหนื่อยนิดหน่อย':'💙','วันนี้หนักมาก':'💜'};
+function home(){const now=new Date(),t=today(),st=$('start').value;
+$('hdatetxt').textContent=now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'});
+const diff=st?Math.round((new Date(st)-new Date(t))/864e5):null;$('count').textContent=diff===null?'เลือกวันเริ่มงานได้เลย':diff>0?`อีก ${diff} วันเริ่มฝึกงาน`:`ฝึกงานวันที่ ${1-diff}`;
+const wd=(now.getDay()+6)%7,i=wd>4?0:wd,due=S.tasks.filter(x=>!x.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,3);
+$('plan').replaceChildren(...[`🍱 ข้าว${wd>4?'วันจันทร์':''}: ${S.week[i]||'ยังไม่ได้เลือก'}`,`👗 ชุด: ${S['o'+i]||'ยังไม่ได้เลือก'}`,...(due.length?due.map(x=>'📌 '+x.name):['📌 ไม่มีงานค้าง'])].map(x=>el('div',{textContent:x})));
+const xp=S.tasks.filter(x=>x.done).length*10+S.logs.length*20+S.hours.length*10,lv=Math.floor(xp/50)+1;
+$('lvl').textContent=`เลเวล ${lv} · ${xp} แต้ม`;$('xp').value=xp%50;
+$('room').replaceChildren(...[['🐱',1,42,48],['🪴',2,6,50],['🛋️',3,70,52],['🖼️',4,16,8],['🌙',5,74,6],['🍰',6,26,60],['🎀',7,46,10]].filter(x=>lv>=x[1]).map(x=>{const e=el('span',{textContent:x[0]});e.style.left=x[2]+'%';e.style.top=x[3]+'%';if(x[1]===1){e.className='cat';e.onclick=party}return e}));
+const sum=S.hours.reduce((a,h)=>a+hrs(h),0);
+$('badges').replaceChildren(...[['🌱','ก้าวแรก: งานเสร็จ 1',S.tasks.some(x=>x.done)],['📔','นักจด: Logbook 5',S.logs.length>=5],['⏰','ครบ 40 ชม.',sum>=40],['🍳','จัดข้าวครบ 5 วัน',S.week.every(Boolean)],['💰','จดรายจ่าย 10',S.exp.length>=10],['🤝','รู้จักทีม 3 คน',S.team.length>=3]].map(([e,n,ok])=>el('div',{className:ok?'':'locked'},el('div',{textContent:ok?e:'🔒',className:'big'}),n)));
+const y=now.getFullYear(),m=now.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),by={};S.logs.forEach(l=>by[l.date]=MOOD[l.mood]);
+$('cal').replaceChildren(...['จ','อ','พ','พฤ','ศ','ส','อา'].map(d=>el('b',{textContent:d})),...Array(first).fill().map(()=>el('span')),...Array.from({length:len},(_,d)=>el('span',{textContent:by[`${y}-${String(m+1).padStart(2,'0')}-${String(d+1).padStart(2,'0')}`]||d+1})))}
+$('start').addEventListener('input',home);
+$('spin').onclick=()=>{const b=$('spin');b.disabled=true;let n=0;const colors=Object.keys(sw).slice(0,8),r=a=>a[Math.random()*a.length|0];const go2=setInterval(()=>{$('gacha').textContent=`${r(M)[0]} + โทน${r(colors)}`;if(++n>14){clearInterval(go2);b.disabled=false;party()}},90)};
+const have=new Set();const FR=['ไข่ไก่','อกไก่','หมูสับ','หมูสไลซ์','กุ้ง','ทูน่ากระป๋อง','เต้าหู้ไข่','ข้าวสวย','ข้าวสาร','ขนมปัง','วุ้นเส้น','แครอท','หอมใหญ่','กระเทียม','กะหล่ำปลี','บรอกโคลี','มะเขือเทศ','พริก'];
+function fridge(){const r=M.map(m=>{const g=m[2].split(',');return[m[0],g.filter(x=>!have.has(x)),g.length]}).filter(x=>x[2]>x[1].length).sort((a,b)=>a[1].length-b[1].length).slice(0,5);
+$('can').replaceChildren(...r.map(x=>el('div',{textContent:x[0]+(x[1].length?' · ขาด '+x[1].join(', '):' · ทำได้เลย ✨')})))}
+FR.forEach(n=>{const b=el('button',{type:'button',className:'chip',textContent:n,ariaPressed:'false',onclick:()=>{have.has(n)?have.delete(n):have.add(n);b.ariaPressed=String(have.has(n));fridge()}});$('fridge').append(b)});
+const ai=window.claude?.use?window.claude.use('sample'):Promise.resolve(null);ai.then(x=>{if(!x)$('aicard').hidden=true});
+$('aigo').onclick=async()=>{const x=await ai;if(!x)return;const mode=$('aimode').value,extra=$('aiin').value.trim(),resume=$('aimode').selectedIndex===0;
+const logs=resume?S.logs.slice(-30).map(l=>l.date+' '+l.done).join('\n'):'';if(!extra&&!logs&&$('aimode').selectedIndex<2){$('aiout').value='พิมพ์รายละเอียดหรือจด Logbook ก่อนนะ';return}
+const b=$('aigo');b.disabled=true;$('aiout').value='กำลังคิด…';
+try{await x(`คุณช่วยนักศึกษาฝึกงาน ตอบเป็นภาษาไทย กระชับ ข้อความธรรมดาไม่ใช้ markdown ห้ามแต่งประสบการณ์ที่ไม่มีในข้อมูล\nงาน: ${mode}\nรายละเอียด: ${extra}\nบันทึก: ${logs}`,{cache:false,onText:({text})=>$('aiout').value=text})}
+catch(e){$('aiout').value=e.code==='not_granted'?'ยังไม่ได้อนุญาตให้ใช้ AI':'ตอนนี้ใช้ AI ไม่ได้ ลองใหม่ภายหลังนะ'}b.disabled=false};
+$('aicopy').onclick=()=>copy($('aiout').value,$('aiout'),$('aicopy'));
+$('bk').onclick=()=>{const t=JSON.stringify(S);$('bkbox').value=t;copy(t,$('bkbox'),$('bk'))};
+let armed=false;$('restore').onclick=()=>{const b=$('restore');let d;try{d=JSON.parse($('bkbox').value);if(!d||!Array.isArray(d.week)||!d.chk)throw 0}catch(e){b.textContent='รหัสไม่ถูกต้อง';return}
+if(!armed){armed=true;b.textContent='กดอีกครั้ง ข้อมูลเดิมจะถูกแทนที่';return}try{d.dirty=true;d.base=S.base;localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){b.textContent='เครื่องนี้บันทึกไม่ได้'}};
+fridge();
+const link=(t,u)=>el('a',{className:'chip',href:u,target:'_blank',rel:'noopener',textContent:t});
+['เสื้อเชิ้ตทำงานผู้หญิง','กางเกงสแล็คผู้หญิง','กระโปรงทำงาน','เสื้อไหมพรม','รองเท้าคัชชู','กระเป๋าทำงานผู้หญิง','ต่างหูมินิมอล'].forEach(q=>{const e=encodeURIComponent(q);$('finds').append(el('div',{},el('strong',{textContent:q}),el('div',{className:'row'},link('Shopee',`https://shopee.co.th/search?keyword=${e}&maxPrice=300`),link('Lazada',`https://www.lazada.co.th/catalog/?q=${e}&price=0-300`))))});
+[['Atipa Shop','เริ่ม ฿89'],['Fallen_Angles','เริ่ม ฿118'],['stylist_shop','เริ่ม ฿150'],['THESUNCO8','เริ่ม ฿180'],['Lovito','ราว ฿200'],['doo.dee2','หลักสิบถึงราว ฿200'],['Teddy Studio BKK','ไม่ได้ระบุราคา'],['Lazysunday_room','ไม่ได้ระบุราคา']].forEach(([n,pr])=>$('named').append(el('div',{className:'row'},link(n,'https://shopee.co.th/search?keyword='+encodeURIComponent(n)),el('span',{className:'note',textContent:pr}))));
+function myshops(){$('myshops').replaceChildren(...S.shops.map(x=>el('div',{className:'row'},/^https:\/\//.test(x.u)?link(x.n,x.u):el('span',{textContent:x.n}),del(S.shops,x,myshops))))}
+$('sadd').onclick=()=>{const n=$('sn').value.trim(),u=$('su').value.trim();if(!n){$('smsg').textContent='ใส่ชื่อร้านก่อนนะ';return}if(u&&!u.startsWith('https://')){$('smsg').textContent='ลิงก์ต้องขึ้นต้นด้วย https://';return}S.shops.push({n,u});save();$('sn').value=$('su').value=$('smsg').textContent='';myshops()};
+myshops();
+S.stk=S.stk||[];const main=document.querySelector('main');let sel=null;
+const THEMES={'ชมพู':['#fdf0f3','#fffaf7','#b84466','#f7cfd9'],'ลาเวนเดอร์':['#f3f0fd','#fdfbff','#6b50a8','#ddd3f5'],'มัทฉะ':['#eff6ea','#fcfef9','#4f7440','#d3e4c6'],'ฟ้า':['#eef6fc','#fbfdff','#2f6690','#cbe1f1']};
+function theme(){const t=THEMES[S.theme]||THEMES['ชมพู'];['--bg','--card','--rose','--blush'].forEach((k,i)=>document.documentElement.style.setProperty(k,t[i]))}
+function titles(){document.querySelector('h1').textContent=S.title||'ห้องเด็กฝึกงาน';$('subtitle').textContent=S.sub??'ห้องเล็ก ๆ ไว้ดูแลตัวเองช่วงฝึกงาน'}
+function stickers(){const on=!$('deco').hidden;$('stickers').replaceChildren(...S.stk.filter(k=>k.tab===cur).map(k=>{const e=k.img?el('img',{src:k.img,alt:'สติกเกอร์',draggable:false}):el('span',{textContent:k.e});e.className='stk'+(on?' live':'')+(on&&k===sel?' sel':'');
+const paint=()=>{e.style.left=k.x+'%';e.style.top=k.y+'px';e.style.fontSize=k.s+'px';if(k.img)e.style.width=k.s*1.6+'px';e.style.rotate=k.r+'deg'};paint();
+e.onpointerdown=ev=>{if(!on)return;sel=k;e.setPointerCapture(ev.pointerId);document.querySelectorAll('.stk').forEach(x=>x.classList.toggle('sel',x===e))};
+e.onpointermove=ev=>{if(!e.hasPointerCapture(ev.pointerId))return;const r=main.getBoundingClientRect();k.x=Math.min(96,Math.max(4,(ev.clientX-r.left)/r.width*100));k.y=Math.max(20,Math.min(main.scrollHeight-40,ev.clientY-r.top));paint()};
+e.onpointerup=save;return e}))}
+function addSticker(o){const r=main.getBoundingClientRect();sel={tab:cur,x:50,y:Math.max(60,innerHeight*.25-r.top),s:44,r:0,...o};S.stk.push(sel);if(!save())$('dmsg').textContent='บันทึกไม่ได้ สติกเกอร์จะหายเมื่อปิดหน้า ลองลบรูปเก่าออก';stickers()}
+const decoOpen=v=>{$('deco').hidden=!v;$('decobtn').ariaPressed=String(v);$('dtitle').value=S.title||'ห้องเด็กฝึกงาน';$('dsub').value=S.sub??'ห้องเล็ก ๆ ไว้ดูแลตัวเองช่วงฝึกงาน';stickers()};
+$('decobtn').onclick=()=>decoOpen($('deco').hidden);$('ddone').onclick=()=>decoOpen(false);
+$('dtitle').oninput=()=>{S.title=$('dtitle').value;save();titles()};$('dsub').oninput=()=>{S.sub=$('dsub').value;save();titles()};
+Object.keys(THEMES).forEach(n=>$('themes').append(el('button',{type:'button',className:'chip',textContent:n,onclick:()=>{S.theme=n;save();theme()}})));
+['🎀','🌸','⭐','🩷','🧸','🐰','🐱','🍓','🍰','🧋','🦋','🌈','☁️','👑','💌','🍀'].forEach(x=>$('palette').append(el('button',{type:'button',className:'mini',textContent:x,ariaLabel:'เพิ่มสติกเกอร์ '+x,onclick:()=>addSticker({e:x})})));
+function fromImage(src){const im=new Image();im.onload=()=>{const q=Math.min(1,200/Math.max(im.width,im.height)),c=el('canvas',{width:Math.round(im.width*q)||1,height:Math.round(im.height*q)||1});c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('dmsg').textContent='เพิ่มสติกเกอร์แล้ว ลากไปวางได้เลย';addSticker({img:c.toDataURL('image/png')})};im.onerror=()=>$('dmsg').textContent='เปิดรูปนี้ไม่ได้ ลอง JPG หรือ PNG';im.src=src}
+function fromFile(f){const rd=new FileReader();rd.onload=()=>fromImage(rd.result);rd.readAsDataURL(f)}
+$('dfile').onchange=()=>{const f=$('dfile').files[0];if(f)fromFile(f);$('dfile').value=''};
+const NOLINK='หน้านี้โหลดรูปจากลิงก์เว็บอื่นไม่ได้ ให้กด คัดลอกรูปภาพ (ไม่ใช่คัดลอกลิงก์) หรือบันทึกรูปแล้วเลือกจากเครื่อง';
+$('dpaste').addEventListener('paste',e=>{e.preventDefault();const d=e.clipboardData,f=[...d.files].find(x=>x.type.startsWith('image/'))||[...d.items].find(x=>x.type.startsWith('image/'))?.getAsFile();if(f){fromFile(f);return}
+const html=d.getData('text/html'),text=d.getData('text/plain').trim(),src=html?new DOMParser().parseFromString(html,'text/html').querySelector('img')?.getAttribute('src'):text;
+if(src&&src.startsWith('data:image/'))fromImage(src);else $('dmsg').textContent=NOLINK});
+$('dpaste').addEventListener('input',()=>{const i=$('dpaste').querySelector('img'),src=i?.getAttribute('src')||'';$('dpaste').textContent='';if(src.startsWith('data:image/')||src.startsWith('blob:'))fromImage(src);else $('dmsg').textContent=NOLINK});
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(!sel||!S.stk.includes(sel)||sel.tab!==cur){$('dmsg').textContent='แตะสติกเกอร์บนหน้าก่อนนะ';return}const a=b.dataset.st;if(a==='del'){S.stk.splice(S.stk.indexOf(sel),1);sel=null}else if(a==='rot')sel.r+=15;else sel.s=Math.min(120,Math.max(20,sel.s+(a==='big'?8:-8)));save();stickers()});
+theme();titles();
+const days=d=>Math.round((new Date(d)-new Date(today()))/864e5);
+function due4(t){if(!t.due||t.done)return'';const n=days(t.due);return el('span',{className:'tag p'+(n<=1?2:n<=3?1:0),textContent:n<0?`เลยกำหนด ${-n} วัน`:n===0?'ส่งวันนี้':`เหลือ ${n} วัน`})}
+const pending=()=>S.tasks.filter(t=>!t.done&&t.due).sort((a,b)=>(a.due+(a.time||'99')).localeCompare(b.due+(b.time||'99')));
+const dline=t=>el('div',{className:'item'},el('strong',{textContent:t.name}),el('span',{textContent:`${thd(t.due)}${t.time?' '+t.time+' น.':''}`}),due4(t));
+let cm=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+function calendar(){const y=cm.getFullYear(),m=cm.getMonth(),first=(cm.getDay()+6)%7,len=new Date(y,m+1,0).getDate(),p=pending();
+$('cmonth').textContent=cm.toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+$('dcal').replaceChildren(...['จ','อ','พ','พฤ','ศ','ส','อา'].map(d=>el('b',{textContent:d})),...Array(first).fill().map(()=>el('span')),...Array.from({length:len},(_,i)=>{const d=`${y}-${String(m+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`,n=p.filter(t=>t.due===d).length;return el('button',{type:'button',className:'day'+(d===today()?' now':'')+(n?' has':''),textContent:i+1,ariaLabel:`${thd(d)} งาน ${n}`,onclick:()=>{$('tdue').value=d;$('wtabs').children[0].click();$('tname').focus()}})}));
+$('dlist').replaceChildren(...(p.length?p.map(dline):[el('p',{className:'note',textContent:'ยังไม่มีงานที่กำหนดวันส่ง'})]))}
+$('cprev').onclick=()=>{cm.setMonth(cm.getMonth()-1);calendar()};$('cnext').onclick=()=>{cm.setMonth(cm.getMonth()+1);calendar()};
+function extraHome(){const p=pending().filter(t=>days(t.due)<=7);$('soon').replaceChildren(...(p.length?p.map(dline):[el('p',{className:'note',textContent:'ไม่มีงานครบกำหนดใน 7 วันนี้'})]));
+$('hello').textContent=$('myname').value?`สวัสดี ${$('myname').value} 🎀`:'ข้อมูลฝึกงานของฉัน';
+const a=$('start').value,b=$('myend').value;let pc=0,txt='ใส่วันเริ่มและวันสุดท้าย แล้วจะเห็นว่าฝึกไปแล้วกี่ %';
+if(a&&b&&b>=a){const total=days(b)-days(a)+1,done=Math.min(total,Math.max(0,1-days(a)));pc=Math.round(done/total*100);txt=`ฝึกไปแล้ว ${done} จาก ${total} วัน (${pc}%)`}
+$('iprog').value=pc;$('iptxt').textContent=[$('myco').value,$('mymentor').value&&'พี่เลี้ยง '+$('mymentor').value,txt].filter(Boolean).join(' · ')}
+['myname','myco','mymentor','myend'].forEach(i=>$(i).addEventListener('input',extraHome));
+$('ics').onclick=async()=>{const p=pending(),msg=$('icsmsg');if(!p.length){msg.textContent='ยังไม่มีงานที่กำหนดวันส่ง';return}
+const esc=v=>v.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),n=d=>d.replace(/-/g,'');
+const ev=p.map((t,i)=>{let when;if(t.time){when=`DTSTART:${n(t.due)}T${t.time.replace(':','')}00`}else when=`DTSTART;VALUE=DATE:${n(t.due)}`;return['BEGIN:VEVENT',`UID:${n(t.due)}-${i}-${Date.now()}@internroom`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,when,`SUMMARY:${esc('ส่ง: '+t.name)}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Reminder','TRIGGER:-P1D','END:VALARM','END:VEVENT'].join('\r\n')});
+try{const d=await dl;if(!d){msg.textContent='เครื่องนี้ส่งออกไฟล์ไม่ได้';return}await d.save({filename:'deadlines.ics',data:['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//intern room//TH',...ev,'END:VCALENDAR'].join('\r\n')});msg.textContent='ได้ไฟล์แล้ว เปิดด้วยแอปปฏิทินเพื่อเพิ่มการเตือน'}catch(e){msg.textContent='ยังไม่ได้ส่งออกไฟล์'}};
+// sync between devices
+let ref=null,had=false;
+const hasData=()=>['tasks','logs','hours','exp','team','shops','stk','extra','pins','topics'].some(k=>S[k]?.length)||S.week.some(Boolean)||['start','myname','nwork','nmore','title','income','gname'].some(k=>S[k]);
+const say=t=>$('syncmsg').textContent=t;
+async function push(){if(!ref)return;const t=Math.max(Date.now(),(S.base||0)+1),json=JSON.stringify({...S,t:0,base:0,dirty:false,stk:S.stk.filter(k=>!k.img)});
+if(new Blob([json]).size>240000){say('ข้อมูลใหญ่เกินซิงก์ได้ ลองลบบันทึกเก่าออก');return}
+const prev=S.base,was=last;S.base=t;store();try{await ref.set({t,json});if(last===was){S.dirty=false;store()}say('ซิงก์แล้ว ✓')}catch(e){S.base=prev;store();say('ซิงก์ไม่สำเร็จ ข้อมูลยังอยู่ในเครื่องนี้')}}
+function pull(){const d=JSON.parse(remote.json);d.stk=[...(d.stk||[]),...S.stk.filter(k=>k.img)];d.base=remote.t;d.dirty=false;try{localStorage.setItem(KEY+'-prev',JSON.stringify(S))}catch(e){}
+try{localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){say('เครื่องนี้บันทึกข้อมูลที่ซิงก์ไม่ได้')}}
+async function startSync(){if(!window.claude?.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await user?.id?.();if(!db||!id){say('ยังซิงก์ข้ามเครื่องไม่ได้ในหน้านี้');return}
+ref=db.doc(`data/users/${id}/state`);
+ref.onSnapshot(snap=>{if(snap.metadata?.fromCache)return;
+if(!snap.exists){linked=true;if(hasData())push();return}
+remote={...snap.data()};if(remote.t===S.base){linked=true;if(S.dirty)push();else say('ซิงก์แล้ว ✓');return}
+if(core(JSON.parse(remote.json))===core(S)){S.base=remote.t;S.dirty=false;linked=true;store();say('ซิงก์แล้ว ✓');return}
+if(!hasData()||(S.base&&!S.dirty)){pull();return}
+linked=false;$('clash').hidden=false},()=>say('ซิงก์ไม่ได้ตอนนี้ ข้อมูลยังอยู่ในเครื่องนี้'))}
+$('useCloud').onclick=pull;$('useLocal').onclick=()=>{S.base=remote.t;linked=true;$('clash').hidden=true;push()};
+S.pins=S.pins||[];S.topics=S.topics||[];
+const CK={st:['ก้มคางชิดอกเบา ๆ ค้าง 15 วินาที','เอียงหูเข้าหาไหล่ ข้างละ 15 วินาที','ยกไหล่ขึ้นแล้วหมุนไปหลัง 10 ครั้ง','ประสานมือดันไปข้างหน้า ยืดสะบัก 15 วินาที','ลุกยืน แอ่นหลังเล็กน้อย 5 ครั้ง','ทุก 20 นาที มองไกลราว 6 เมตร 20 วินาที','จัดจอให้อยู่ระดับสายตา เท้าวางราบ หลังพิงพนัก'],
+rp:['บทที่ 1 ข้อมูลสถานประกอบการและงานที่ได้รับ','บทที่ 2 ทฤษฎีและเครื่องมือที่ใช้','บทที่ 3 ขั้นตอนการดำเนินงาน','บทที่ 4 ผลการดำเนินงาน (มีตัวเลขวัดผล)','บทที่ 5 สรุปและข้อเสนอแนะ','ขอพี่เลี้ยงตรวจข้อมูลที่ห้ามเปิดเผย','ทำสไลด์พรีเซนต์ ปัญหา → วิธีทำ → ผลลัพธ์','ซ้อมพูดจับเวลาอย่างน้อย 2 รอบ'],
+rs:['เก็บตัวอย่างผลงานที่ได้รับอนุญาตให้ใช้','จดผลลัพธ์เป็นตัวเลข เช่น ลดเวลา หรือจำนวนงาน','เขียนหน้าที่เป็นข้อ ขึ้นต้นด้วยคำกริยา','ขอฟีดแบ็กจากพี่เลี้ยงก่อนจบ','ถามว่าขอให้พี่เป็นบุคคลอ้างอิงได้ไหม','ถามเรื่องโอกาสสมัครงานต่อ']};
+function ticks(){document.querySelectorAll('[data-ck]').forEach(b=>{b.style.display='grid';b.style.gap='6px';b.replaceChildren(...CK[b.dataset.ck].map(x=>check(b.dataset.ck+':'+x,x)))})}
+const tname=id=>document.querySelector(`[data-t="${id}"] h3`)?.textContent;
+function pins(){const box=$('topics');box.querySelectorAll('.custom').forEach(x=>x.remove());
+S.topics.forEach(n=>{const c=el('div',{className:'card topic custom'},el('h3',{textContent:n}),el('button',{type:'button',className:'chip pin'}),del(S.topics,n,()=>{S.pins=S.pins.filter(p=>p!=='my:'+n);save();pins()}));c.dataset.t='my:'+n;box.append(c)});
+[...box.children].forEach(c=>{const id=c.dataset.t,on=S.pins.includes(id),b=c.querySelector('.pin');c.classList.toggle('pinned',on);c.style.order=on?0:1;b.textContent=on?'📌 ปักหมุดแล้ว':'📌 ปักหมุดหัวข้อนี้';b.ariaPressed=String(on);b.onclick=()=>{S.pins=on?S.pins.filter(p=>p!==id):[...S.pins,id];save();pins()}});
+const list=S.pins.filter(tname);$('pincard').hidden=!list.length;$('pinned').replaceChildren(...list.map(id=>el('button',{type:'button',className:'chip',textContent:tname(id),onclick:()=>{go('more');const c=document.querySelector(`[data-t="${id}"]`),d=c.querySelector('details');if(d)d.open=true;c.scrollIntoView({block:'start'})}})))}
+$('ntadd').onclick=()=>{const n=$('nt').value.trim();if(!n||S.topics.includes(n))return;S.topics.push(n);save();$('nt').value='';pins()};
+function fare(){const v=i=>+$(i).value||0,n=v('trips')*v('days'),pay=n*v('fare');if(!v('fare')){$('fareout').textContent='ใส่ค่าโดยสารต่อเที่ยวก่อน';return}
+let t=`จ่ายรายเที่ยว ${baht(pay)}/เดือน (${n} เที่ยว)`;if(v('pk')&&v('pkn')){const c=Math.floor(n/v('pkn')),rest=n-c*v('pkn'),mix=c*v('pk')+Math.min(rest*v('fare'),rest?v('pk'):0),d=pay-mix;t+=` · ใช้แพ็กเกจ ${baht(mix)} ${d>0?'ประหยัด '+baht(d):'ไม่คุ้มกว่ารายเที่ยว'}`}$('fareout').textContent=t}
+['fare','trips','pk','pkn','days','days2','daysr'].forEach(i=>$(i).addEventListener('input',fare));
+ticks();pins();fare();
+tasks();week();menus();calc();go('home');calendar();extraHome();
+last=core(S);startSync();
+</script>
+
+</body></html>
